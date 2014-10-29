@@ -3,7 +3,7 @@
 Welcome to the Learn Proteomics with Galaxy tutorial and wiki.  This resource is divided into wiki pages, each of which describes a concept, an exercise, or an example dataset.  If you're interested in a particular topic you can jump straight to it using the table of contents at the right.  For more structured learning follow a tutorial sequence.
 
 
-
+[[Identify Proteins from Tandem Mass Spec Data|TutorialIdentifyProteins]]
 
 **What happens in the instrument**
 
