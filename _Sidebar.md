@@ -5,12 +5,12 @@ Tutorials
 Background Topics
 
 - [[Sample Preparation|BGSamplePrep]]
-- [[Sample Preparation|BGTandemMassSpec]]
-- [[Sample Preparation|BGMSDataFormats]]
-- [[Sample Preparation|BGProteinDatabases]]
-- [[Sample Preparation|BGPeptideFragmentation]]
-- [[Sample Preparation|BGSearchEngines]]
-- [[Sample Preparation|BGPeptideProphet]]
+- [[Tandem Mass Spectrometry|BGTandemMassSpec]]
+- [[Data Formats|BGMSDataFormats]]
+- [[Protein Databases|BGProteinDatabases]]
+- [[Peptide Fragmentation|BGPeptideFragmentation]]
+- [[Search Engines|BGSearchEngines]]
+- [[Peptide Prophet|BGPeptideProphet]]
 
 Sample Datasets
 
