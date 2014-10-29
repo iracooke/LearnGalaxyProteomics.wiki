@@ -1,28 +1,14 @@
 #Introduction
 
+Welcome to the Learn Proteomics with Galaxy tutorial and wiki.  This resource is divided into wiki pages, each of which describes a concept, an exercise, or an example dataset.  If you're interested in a particular topic you can jump straight to it using the table of contents at the right.  For more structured learning follow the tutorial sequences shown below.
+
+
+### Tutorial: Identifying Proteins from Tandem Mass Spec
+
 This tutorial describes how to identify a list of proteins from tandem mass spectrometry data. Analyses of this type are a fundamental part of most proteomics studies and are sometimes refered to as "protein database search" or "protein sequencing". The data used in this tutorial are typical of many experiments, and represent a Mass Spec run from a single sample containing a complex mixture of proteins. 
 
 The focus of this tutorial is running a complete analysis using free software that can be accessed via the [Galaxy](http://galaxyproject.org/) platform.  Most of the software is based on the [Trans Proteomic Pipeline](http://en.wikipedia.org/wiki/Trans-Proteomic_Pipeline) software suite, and was selected because it is widely used and provides good results if used properly. It is important to be aware that a huge array of other software exists for this task, including commercial offerings such as `Scaffold`, `Proteome Discoverer` and/or other open source projects such as [PeptideShaker](https://code.google.com/p/peptide-shaker/) and [OpenMS](https://github.com/OpenMS/OpenMS/wiki).  If you have access to commercial software, or the time to explore other open source software we would encourage you to do so.  For this particular analysis (tandem MS database search) our experience is that the results do not vary wildly between different analysis platforms.
 
-
-#Experimental Background
-
-When analyzing mass spectrometry data it is important to understand how the data was collected, including particulars of the sample prep, and the running of the mass spectrometer and its associated hplc system.  This is true to a much greater extent than with nucleotide sequencing data where the sequence reads largely speak for themselves.
-
-The data used in this tutorial was prepared as follows;
-
-**Sample Prep**
-
-1. Sample containing a mixture of intact proteins
-2. Denature
-3. Deal with cysteines
-4. Digest, usually with Trypsin
-5. Peptide mixture run on Mass Spec
-
-The most important features of sample prep to note are;
-- Organism or organisms
-- Likely post-translational modifications
-- Any other modifications to proteins (eg Deamidation of Glyco-sites)
 
 
 **What happens in the instrument**
@@ -66,11 +52,11 @@ Mascot Generic Format (`mgf`) as its name suggests, is the data file format pref
 In a perfect experiment we would obtain fragment ions for all the `b,y` pairs of each peptide.  If peaks can be unambiguously identified for all these pairs then the sequence of a peptide can simply be read off from the fragmentation spectrum itself.  Unfortunately this is almost never the case using current instrumentation, and the only practical method to determine the sequences of peptides and proteins present in a sample is to compare spectra with a database of potential proteins.  This `database` is usually just a `FASTA` formatted file containing amino acid sequences for all known proteins from your study organism.  Constructing this database is a crucial first step in any proteomics analysis because only peptide sequences present in the database will appear in the results.  In order to detect a peptide, its exact sequence must be explicitly included in the database. With this in mind, one might consider using a very large database such as the full content of the NCBI non-redundant database, but this should be avoided if possible because as the size of the search space increases, sensitivity decreases. 
 
 
-#####Exercise 2: Import a database of protein sequences
+######Exercise 2: Import a database of protein sequences
 
 Return to the `Tutorial` data library mentioned in the previous exercise. This time, select the `.fasta` file and import it to your history.  Inspect the first few items in the database in Galaxy.  Take note of the format of the database identifiers.
 
-#####Exercise 3: Run an X!Tandem Search
+######Exercise 3: Run an X!Tandem Search
 
 A large number of search engines now exist for proteomics data.  This exercise uses `X!Tandem` which is one of the fastest and most widely used. 
 
@@ -108,7 +94,7 @@ When choosing search engine parameters it can be helpful to understand the basic
 4. The highest scoring `peptide spectrum match` (PSM) is recorded along with its score.
 5. Some form of global analysis of (PSM) scores is performed in order to determine a threshold of significance
 
-#####Exercise 4: Convert pepXML to tabular format
+######Exercise 4: Convert pepXML to tabular format
 
 Although the `pepXML` format is useful as input to other tools it is not designed to be read/analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.
 
