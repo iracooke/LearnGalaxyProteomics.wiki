@@ -97,11 +97,11 @@ Browse the resulting dataset.  The top of the file should now have very few deco
 
 ###### Exercise
 
-Try using the built-in plotting features of Galaxy to create a histogram of the `X!Tandem` raw scores
+> Try using the built-in plotting features of Galaxy to create a histogram of the `X!Tandem` raw scores
 
 ## Step 8: Convert raw scores to probabilities
 
-Raw `X!Tandem` scores only give a rough estimate of the probability that a peptide to spectrum match (PSM) is correct. A better estimate can be obtained by running a tool that uses global statistical properties of the search to assign a probability to each PSM of being correct or incorrect.  A number of tools exist for this, and in this tutorial we use `Peptide Prophet`, which can work with a wide variety of different search engine scoring systems. It is extremely useful as it effectively converts disparate scores to the common scale probabilities. A probability (of being correct) allows you to decide on an acceptable false positive rate and accept PSMs above that level. A widely used alternative to `Peptide Prophet` is [Percolator](http://per-colator.com/).
+Raw `X!Tandem` scores only give a rough estimate of the probability that a peptide to spectrum match (PSM) is correct. A better estimate can be obtained by running a tool that uses global statistical properties of the search to assign a probability to each PSM of being correct or incorrect.  A number of tools exist for this, and in this tutorial we use `Peptide Prophet`, which can work with a wide variety of different search engine scoring systems. It is extremely useful as it effectively converts disparate scores to the common scale of probability. A probability (of being correct) allows you to decide on an acceptable false positive rate and accept PSMs above that level. A widely used alternative to `Peptide Prophet` is [Percolator](http://per-colator.com/).
 
 If you're curious about how `Peptide Prophet` works, take a look at [this explainer](http://proteome-software.wikispaces.com/file/view/peptide_prophet_dissected.pdf), or [the original paper](http://www.proteomecenter.org/classpubs/2keller.pdf)
 
@@ -109,3 +109,6 @@ If you're curious about how `Peptide Prophet` works, take a look at [this explai
 2. Select the `X!Tandem` output in `pepXML` format generated earlier
 3. Execute
 
+###### Exercise
+
+> Using Galaxy's built-in Filter tool, filter the data according to a 5% false discovery rate (FDR).  How many PSM's remain? What happens if you change the FDR threshold to 1%.  Note that a 5% FDR corresponds to a probability of 0.95. 
