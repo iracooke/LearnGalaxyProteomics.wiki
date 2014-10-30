@@ -7,7 +7,7 @@ The data used in this tutorial were obtained from a single run on an Orbitrap El
 
 ## Step 1: Sample preparation
 
-Start by [[reading this background topic||BGSamplePrep]] about how samples are prepared for mass spec, and then note down specific sample details for the [[Organelle Sample data|OrganelleSample.md]].
+Start by [[reading this background topic|BGSamplePrep]] about how samples are prepared for mass spec, and then note down specific sample details for the [[Organelle Sample data|OrganelleSample]].
 
 ## Step 2: Access sample data
 

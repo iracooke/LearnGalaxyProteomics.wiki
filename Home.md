@@ -6,7 +6,8 @@ The aim of this resource is to describe Proteomics data analyses that can be acc
 
 ## Tutorials
 
-Tutorials link together background concept pages with exercises.  In order to run the exercises you will need access to a galaxy instance with the [protk](http://github.com/iracooke/protk) proteomics tools installed.
+Tutorials link together background concept pages with exercises.  In order to run the exercises you will need access to a galaxy instance with the [protk](http://github.com/iracooke/protk) proteomics tools installed.  You'll also need access to the [[sample data|SampleData]].  Preferably, your Galaxy admin will have installed this as a shared data library on your galaxy instance.
+
 
 [[Identify Proteins from Tandem Mass Spec Data|TutorialIdentifyProteins]]
 
