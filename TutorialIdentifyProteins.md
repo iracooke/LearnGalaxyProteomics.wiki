@@ -80,7 +80,7 @@ While the search is running, read some background theory on [[how search engine'
 
 Although the `pepXML` format is useful as input to other tools it is not designed to be read or analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.  Tabular format also has the advantage that it can be downloaded and opened using many other programs including `Excel` and `R`.
 
-1. Select the `pepXML to tabular` tool
+1. Select the `pepXML to Table` tool
 2. Select the pepXML file produced in the previous step as input
 3. Execute
 
@@ -97,7 +97,7 @@ Browse the resulting dataset.  The top of the file should now have very few deco
 
 ###### Exercise
 
-> Try using the built-in plotting features of Galaxy to create a histogram of the `X!Tandem` raw scores
+Try using the built-in plotting features of Galaxy to create a histogram of the `X!Tandem` raw scores
 
 ## Step 8: Convert raw scores to probabilities
 
@@ -108,7 +108,44 @@ If you're curious about how `Peptide Prophet` works, take a look at [this explai
 1. Select the `Peptide Prophet` tool from the left pane of Galaxy
 2. Select the `X!Tandem` output in `pepXML` format generated earlier
 3. Execute
+4. Convert the resulting `pepXML` file to tabular using the `pepXML to Table` tool.
+
+Take a look at the resulting tabular file.  Note that this time the `peptideprophet_prob` column is populated and contains numbers between 0 and 1.
 
 ###### Exercise
 
-> Using Galaxy's built-in Filter tool, filter the data according to a 5% false discovery rate (FDR).  How many PSM's remain? What happens if you change the FDR threshold to 1%.  Note that a 5% FDR corresponds to a probability of 0.95. 
+Using Galaxy's built-in Filter tool, filter the data according to various false discovery rates (FDR). A 5% FDR corresponds to a probability of 0.95.
+
+> How many PSM's remain at 5% FDR? 
+> What happens if you change the FDR threshold to 1%.
+
+## Step 9: Perform Protein Inference
+
+Up to this point we have looked at peptide to spectrum matches `PSMs`.  Each of the peptides observed will have come from a protein sequence in the `fasta` file that we used as a database, and this protein is recorded along with the `PSM` itself in all of the result tables we've viewed so far.  Unfortunately, the process of inferring the existence of proteins based on these `PSM`s is much more complicated than that because some peptides are found in more than one protein, and of course some proteins are supported by more than one `PSM`.
+
+The `Protein Prophet` tool can be used to run a proper protein inference analysis, and assigns probabilities to individual proteins, as well as groups of related proteins.
+
+1. Select the `Protein Prophet` tool from Galaxy
+2. Choose the `pepXML` formatted output from `Peptide Prophet` as input
+3. Execute
+4. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
+
+Look closely at the output file, and [[refer to this page|BGProteinProphet]] to make sure you understand the various output columns
+
+###### Exercise
+
+> How many protein groups are present at 5% FDR
+
+###### Exercise
+
+1. First filter the tabular protein prophet results to 5% FDR
+2. Use the Cut columns tool from the Text Manipulation menu to extract the fourth column from the filtered protein table (contains `protein_id`). 
+3. Download this file to your desktop and rename it to `organelle.txt`
+4. Open the [David Functional enrichment analysis tool](http://david.abcc.ncifcrf.gov/summary.jsp). 
+5. Select `Upload` and choose the `organelle.txt file
+6. Choose `Uniprot_ID` as the identifier type
+7. Choose `Gene List` as the list type
+8. Submit
+9. Examine Functional clusters
+
+> What organelle was contained in the sample?
