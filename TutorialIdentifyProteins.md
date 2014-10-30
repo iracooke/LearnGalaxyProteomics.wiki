@@ -17,61 +17,86 @@ Start by [[reading this background topic|BGSamplePrep]] about how samples are pr
 
 ![Image of Galaxy Shared Data Library](ImportOrganelleData.png)
 
-4. Click `Analyze Data` to return to your history
+
+# Step 3: Inspect and convert formats in Galaxy
+
+Before doing this exercise you may want to read some background on [[Mass Spec data formats|BGMSDataFormats]]
+
+Mascot Generic Format (`mgf`) is the data file format preferred by the `Mascot` search engine.  It is a text based format, and is usually used only for `MS/MS` scans. This exercise asks you to use the `msconvert` tool to convert it from `mzML` to `mgf` format.
+
+After importing data (Step 2 above) the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file at text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
+
+1. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu at on the left column of Galaxy.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
+2. Rename the resulting output to `OrganelleSample.mgf`
+3. Inspect the contents of the `mgf` file by clicking the eye icon
+
+Note that the `mgf` file is much easier to read by hand.  Each `MS/MS` spectrum appears between `BEGIN IONS` and `END IONS` statements and simply consists of (`mz`,`intensity`) pairs.  Additional summary information about the precursor (whole peptide) ion such as its mass, retention time and charge are included.  Each spectrum is also given a unique `TITLE` which can is sometimes important because certain tools will parse the title to extract scan number, original filename and/or charge.  Tools from the `Trans Proteomic Pipeline` tool suite do this, and we have created the sample data with `TITLE` values that match its expectations.
 
 
-######Exercise 1: Inspect and convert formats in Galaxy
+## Step 4: Obtain a Search Database
 
-Before doing this exercise you may want to read about 
+Setting up a search database is a critical step.  For this tutorial we have created a database for you, but it's still worth reading some [[background on the topic|BGProteinDatabases]].
 
-Mascot Generic Format (`mgf`) as its name suggests, is the data file format preferred by the `Mascot` search engine.  It is a simple text based format, and is usually used only for `MS/MS` scans. This exercise asks you to use the msconvert tool to convert it from mzML to mgf format.
+Return to the `Tutorial` data library mentioned in the previous exercise. This time import the file named `UniprotMouseD_20140716.fasta` to your history.  Inspect the first few items in the database in Galaxy.  Take note of the format of the database identifiers. They are in Uniprot format and look like this;
 
- and then click the eye icon on the history item to view the `mzML` file at text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
-5. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu at on the left column of Galaxy.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
-6. Rename the resulting output to `SampleA.mgf`
-7. Inspect the contents of the `mgf` file by clicking the eye icon
+>sp|Q9CQV8|1433B_MOUSE
 
-## Step 2: Setup the Search Database
+The database also includes an equal number of decoy sequences, appended at the end.  They have identifiers like this;
 
+>decoy_rp75404
 
-
-######Exercise 2: Import a database of protein sequences
-
-Return to the `Tutorial` data library mentioned in the previous exercise. This time, select the `.fasta` file and import it to your history.  Inspect the first few items in the database in Galaxy.  Take note of the format of the database identifiers.
-
-######Exercise 3: Run an X!Tandem Search
+## Step 5: Run a search
 
 A large number of search engines now exist for proteomics data.  This exercise uses `X!Tandem` which is one of the fastest and most widely used. 
 
-Initiate a search on the `SampleA` data entering the following parameters
+Initiate a search on the `OrganelleSample` data as follows. 
 
-1. Select `X!Tandem Search` from the `MS/MS Search` menu in the left pane of Galaxy
-2. Select `SampleA.mgf` as the input file
-3. Select the `.fasta` file as the database
-4. Select `Carbamidomethyl C` as a fixed modification and `Oxidation of Methionine` as a variable modification
-5. Select `Trypsin` for the enzyme
-6. Allow up to 2 missed enzymatic cleavages
-7. Adjust the parent mass tolerance to 10ppm
-8. Adjust the fragment ion mass tolerance to 0.5 Da
-9. Enter `4` for the number of CPUs
-10. Click Run
+1. Select the MS/MS Search menu from the tool list at the left of Galaxy. 
+2. Select the `X!Tandem Search` tool.
+3. Enter parameters as shown in the table below (leave all others at their defaults)
+4. Click Execute
+
+Parameter Name | Value
+-------------- | -----
+Uploaded Fasta File | `UniprotMouseD_20140716.fasta`
+MSMS File | `OrganelleSample.mgf`
+Variable Modifications | `Oxidation M`
+Fixed Modifications | `Carbamidomethyl C`
+Missed Cleavages Allowed | `2`
+Threads | `4`
+Enzyme | `Trypsin`
+Fragment Ion Tolerance | `0.5`
+Precursor Ion Tolerance | `10 ppm`
 
 The search should run for about 5-10 minutes and will produce an output file in `X!Tandem` xml format. A much more useful format is `pepXML` so the next step in the analysis will be to run a tool to convert from tandem to pepXML.
 
-1. Select the tandem2pepXML tool from the left menu of Galaxy
+1. Select the `Tandem to pepXML` tool from the left menu of Galaxy
 2. Select the output from the previous step as input
-3. Run
+3. Execute
+
+While the search is running, read some background theory on [[how search engine's work|BGSearchEngines]].
+
+## Step 6: Convert Results to tabular format
+
+Although the `pepXML` format is useful as input to other tools it is not designed to be read or analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.  Tabular format also has the advantage that it can be downloaded and opened using many other programs including `Excel` and `R`.
+
+1. Select the `pepXML to tabular` tool
+2. Select the pepXML file produced in the previous step as input
+3. Execute
+
+## Step 7: Sort tabular outputs
+
+Examine the resulting output file.  It contains many columns, of which the most interesting are probably the raw search engine score and the name of the protein from which each peptide has been derived. Note the presence of plenty of decoy proteins among the results.  These decoys should tend to have quite poor scores compared with real hits.  The `raw_score` for `X!Tandem` searches is an `E-value`.  To get push these decoys to the bottom of the list we can sort the data by `raw_score`. 
+
+1. Select the `Sort` data tool from the `Filter and Sort` menu in the left pane of Galaxy
+2. Choose to sort on column `c10` 
+3. Select `Ascending order` for the sort direction (small E-values are good)
+4. Execute
+
+Browse the resulting dataset.  The top of the file should now have very few decoys.
 
 
-######Exercise 4: Convert pepXML to tabular format
+## Step 8: Run Peptide Prophet
 
-Although the `pepXML` format is useful as input to other tools it is not designed to be read/analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.
+Raw `X!Tandem` scores only give a rough estimate of the probability that a peptide to spectrum match (PSM) is correct. A better estimate can be obtained by running `Peptide Prophet`, which uses global statistical properties of the search to do this.  For information on [[how `Peptide Prophet` works|BGPeptideProphet]] take a look at this background module
 
-1. Select the pepXML to tabular tool
-2. Select the pepXML file produce in the previous step as input
-3. Run
-
-Examine the resulting output file.  It contains many columns, of which the most interesting are probably the raw search engine score and the name of the protein from which each peptide has been derived.  Use the built-in plotting features of Galaxy to create a histogram of raw scores. 
-
-1. Click the visualisation icon under the tabular search engine results in your Galaxy history. 
-2. Choose ...
