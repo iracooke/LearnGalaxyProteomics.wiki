@@ -1,21 +1,36 @@
 # Tutorial: Identifying Proteins from Tandem Mass Spec
 
-This tutorial describes how to identify a list of proteins from tandem mass spectrometry data. Analyses of this type are a fundamental part of most proteomics studies and are sometimes refered to as "protein database search" or "protein sequencing". The data used in this tutorial are typical of many experiments, and represent a Mass Spec run from a single sample containing a complex mixture of proteins.
+This tutorial describes how to identify a list of proteins from tandem mass spectrometry data. Analyses of this type are a fundamental part of most proteomics studies since little can be done without at least identifying the proteins present.  This analysis sometimes refered to as "protein database search" or even "protein sequencing", although (as shown below) amino acid sequences are not obtained _de novo_ with this method.
+
+The data used in this tutorial were obtained from a single run on an Orbitrap Elite mass spectrometer.  The sample itself corresponds to a purified organelle from Mouse cells.  The aim of the tutorial will be to create a list of all proteins that can be confidently said to be present in the sample, and then to use this list to guess the identity of the "mystery" organelle.
 
 
+## Step 1: Sample preparation
+
+Start by [[reading this background topic||BGSamplePrep]] about how samples are prepared for mass spec, and then note down specific sample details for the [[Organelle Sample data|OrganelleSample.md]].
+
+## Step 2: Access sample data
+
+1. Create a new history in Galaxy and name it `Organelle Tutorial`
+2. Obtain the tutorial data by selecting `Shared Data` and then `Data Libraries` from the Galaxy menu.  Then select the data library named `Tutorial`
+3. Click the check box beside the dataset named `OrganelleSample.mzML` and then click the `GO` button to import it to the current history
+4. Click `Analyze Data` to return to your history
 
 
 ######Exercise 1: Inspect and convert formats in Galaxy
 
-Mascot Generic Format (`mgf`) as its name suggests, is the data file format preferred by the `Mascot` search engine.  It is a simple text based format, and is usually used only for `MS/MS` scans. This exercise asks you to import data to a Galaxy workflow and then use the msconvert tool to convert it from mzML to mgf format.
+Before doing this exercise you may want to read about 
 
-1. Create a new workflow in Galaxy
-2. Obtain the tutorial data by selecting `Shared Data` and then `Data Libraries` from the Galaxy menu.  Then select the data library named `Tutorial`
-3. Click the check box beside the dataset named `SampleA.mzML` and then click the `GO` button to import it to the current history
-4. Click `Analyze Data` to return to the history view and then click the eye icon on the history item to view the `mzML` file at text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
+Mascot Generic Format (`mgf`) as its name suggests, is the data file format preferred by the `Mascot` search engine.  It is a simple text based format, and is usually used only for `MS/MS` scans. This exercise asks you to use the msconvert tool to convert it from mzML to mgf format.
+
+ and then click the eye icon on the history item to view the `mzML` file at text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
 5. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu at on the left column of Galaxy.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
 6. Rename the resulting output to `SampleA.mgf`
 7. Inspect the contents of the `mgf` file by clicking the eye icon
+
+## Step 2: Setup the Search Database
+
+
 
 ######Exercise 2: Import a database of protein sequences
 
