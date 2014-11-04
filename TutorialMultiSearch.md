@@ -43,5 +43,16 @@ Finally, convert `Mascot` search results to `pepXML`
 
 ## Step 3: Run Peptide Prophet
 
-This step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
+For `Mascot` this step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
+For `MS-GF+` and `OMSSA` it is important that you select the option to `Use decoys to pin down the negative distribution` when running `Peptide Prophet`.  This is an essential requirement for these search engines, but is not required for `X!Tandem` and `Mascot`.
+
+**Important:** Don't forget to change the minimum probability threshold to 0.0. This will allow us to include all results (including very bad ones) in our sensitivity vs error plots.
+
+## Step 4: Collect team results
+
+First nominate a member of the team to collect the results from all four search engines. Take a note of this [team member's username](BGGalaxy#find-someones-exact-username).
+
+1. The nominated team member should create a new History and name it "Organelle Multi-Search Collected"
+2. Each other team member should [share their history](BGGalaxy#share-a-history) (the one containing their search engine results) with the nominated person.
+3. The team member collecting results should now be able to [import these histories](BGGalaxy#import-a-history) via the `Histories Shared with Me` item in the `History Options` menu.
 

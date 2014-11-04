@@ -107,8 +107,9 @@ If you're curious about how `Peptide Prophet` works, take a look at [this explai
 
 1. Select the `Peptide Prophet` tool from the left pane of Galaxy
 2. Select the `X!Tandem` output in `pepXML` format generated earlier
-3. Execute
-4. Convert the resulting `pepXML` file to tabular using the `pepXML to Table` tool.
+3. Change the probability threshold to 0.0 *This is so the results will be useful in later tutorials*
+4. Execute
+5. Convert the resulting `pepXML` file to tabular using the `pepXML to Table` tool.
 
 Take a look at the resulting tabular file.  Note that this time the `peptideprophet_prob` column is populated and contains numbers between 0 and 1.
 
