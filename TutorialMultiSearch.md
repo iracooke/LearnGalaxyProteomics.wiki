@@ -43,5 +43,5 @@ Finally, convert `Mascot` search results to `pepXML`
 
 ## Step 3: Run Peptide Prophet
 
-This step is identical to [Step 8]() of the basic protein identification tutorial.
+This step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
 
