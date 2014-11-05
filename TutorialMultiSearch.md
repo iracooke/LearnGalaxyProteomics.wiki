@@ -9,7 +9,7 @@ To demonstrate the effectiveness of this tool, we will also contruct a set of RO
 
 ## Step 1: Organise your team
 
-In order to run the required analyses in time you'll need to form groups of `3`.  Each person in the group will analyse the same file using a different search engine.  Actually the excercise uses four search engines `X!Tandem`, `MS-GF+`, `Mascot` and `OMSSA`, but you should already have the results for `X!Tandem` is you've completed the [[introductory protein identification tutorial] | TutorialIdentifyProteins]. At the end you'll combine your results using the sharing features of `Galaxy`.
+In order to run the required analyses in time you'll need to form groups of `3`.  Each person in the group will analyse the same file using a different search engine.  Actually the exercise uses four search engines `X!Tandem`, `MS-GF+`, `Mascot` and `OMSSA`, but you should already have the results for `X!Tandem` if you've completed the [[introductory protein identification tutorial] | TutorialIdentifyProteins]]. At the end you'll combine your results using the sharing features of `Galaxy`.
 
 Each member of the team should;
 
