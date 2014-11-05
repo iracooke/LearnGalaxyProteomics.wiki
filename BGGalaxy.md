@@ -31,3 +31,9 @@ Click the `User` menu at the top of Galaxy.  The menu that appears will show the
 	![Screenshot copy datasets](CopyDatasets1.png)
 3. The screen that appears allows copying of specific datasets between any of your histories
 
+## Multi File Inputs
+
+Tools that support running over multiple input files indicate this by showing a multi-file icon beside the relevant input.
+After clicking the multi-file icon the display should change to allow multiple inputs to be selected.
+
+![Screenshot for multi-file inputs](MultiFileInputs.png)
