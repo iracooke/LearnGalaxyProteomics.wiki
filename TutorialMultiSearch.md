@@ -14,9 +14,7 @@ In order to run the required analyses in time you'll need to form groups of `3`.
 Each member of the team should;
 
 - Create a new workflow called `XXX Organelle Search` where `XXX` is replaced by the name of the search engine chosen by that team member.
-- Use the `copy datasets` feature of galaxy to copy the search database and `mgf` or `mzML` raw data files from the history created during the [[introductory protein identification tutorial] | TutorialIdentifyProteins] into this history. 
-
-![Screenshot showing copy datasets functionality](CopyDatasets.png)
+- Use the [copy datasets](BGGalaxy#copy-datasets) feature of galaxy to copy the search database and `mgf` or `mzML` raw data files from the history created during the [[introductory protein identification tutorial] | TutorialIdentifyProteins] into this history. 
 
 ## Step 2: Run searches and Create `pepXML` files
 
