@@ -1,4 +1,4 @@
-# Tutorial: Improving Sensitivity with Multiple Search Engines
+# Improving Sensitivity with Multiple Search Engines
 
 This tutorial demonstrates how to combine results from multiple search engines into a single analysis. The key to doing this is a program called `iProphet` which is described in the following [paper](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3237071/);
 
@@ -54,5 +54,6 @@ First nominate a member of the team to collect the results from all four search 
 
 1. The nominated team member should create a new History and name it "Organelle Multi-Search Collected"
 2. Each other team member should [share their history](BGGalaxy#share-a-history) (the one containing their search engine results) with the nominated person.
-3. The team member collecting results should now be able to [import these histories](BGGalaxy#import-a-history) via the `Histories Shared with Me` item in the `History Options` menu.
+3. The team member collecting results should now be able to [import these histories](BGGalaxy#import-a-history)
+4. Once the histories are imported the nominated team member should [copy datasets](BGGalaxy#copy-datasets) from the imported histories in the history created in step 1.
 

@@ -1,4 +1,4 @@
-# Tutorial: Identifying Proteins from Tandem Mass Spec
+# Identifying Proteins from Tandem Mass Spec
 
 This tutorial describes how to identify a list of proteins from tandem mass spectrometry data. Analyses of this type are a fundamental part of most proteomics studies since little can be done without at least identifying the proteins present.  This analysis sometimes refered to as "protein database search" or even "protein sequencing", although (as shown below) amino acid sequences are not obtained _de novo_ with this method.
 

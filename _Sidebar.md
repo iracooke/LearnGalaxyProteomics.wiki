@@ -1,6 +1,7 @@
 Tutorials
 
 - [[Identify Proteins from Tandem Mass Spec Data|TutorialIdentifyProteins]]
+- [[Improving Sensitivity with Multiple Search Engines|TutorialMultiSearch]]
 
 Background Topics
 
@@ -11,6 +12,8 @@ Background Topics
 - [[Peptide Fragmentation|BGPeptideFragmentation]]
 - [[Search Engines|BGSearchEngines]]
 - [[Peptide Prophet|BGPeptideProphet]]
+- [[Galaxy Essentials|BGGalaxy]]
+
 
 Sample Datasets
 

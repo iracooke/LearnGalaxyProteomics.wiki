@@ -11,12 +11,23 @@ Click the `User` menu at the top of Galaxy.  The menu that appears will show the
 
 ## Share a History
 
-Click the `History Options` menu (cog icon) in the top-right corner of Galaxy.
-Select `Share or Publish`
-
-![Screenshot showing share or publish item](ShareOrPublish.png)
-
-Select `Share with another user` and enter the user's full username
+1. Click the `History Options` menu (cog icon) in the top-right corner of Galaxy.
+2. Select `Share or Publish`
+	![Screenshot showing share or publish item](ShareOrPublish.png)
+3. Then select `Share with another user` and enter the user's [full username](#find-someones-exact-username)
 
 ## Import a History
+
+1. Click the `History Options` menu (cog icon) in the top-right corner of Galaxy.
+2. Select `Histories Shared with Me`
+	![Screenshot histories shared with me](HistoriesSharedWithMe.png)
+3. Select and view the desired history by clicking on its name
+	![Screenshot showing how to view a history](ViewSharedHistory.png)
+
+## Copy Datasets
+
+1. Click the `History Options` menu (cog icon) in the top-right corner of Galaxy.
+2. Select `Histories Shared with Me`
+	![Screenshot copy datasets](CopyDatasets1.png)
+3. The screen that appears allows copying of specific datasets between any of your histories
 
