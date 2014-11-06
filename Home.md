@@ -13,7 +13,7 @@ Tutorials link together background concept pages with practise steps and exercis
 [[Identify Proteins from Tandem Mass Spec Data|TutorialIdentifyProteins]]
 _Introduces fundamentals of protein database search_
 
-[[Enhanced Protein Identification with Multiple Search Engines|TutorialMultiSearch]]
+[[Enhanced database search with Multiple Search Engines|TutorialMultiSearch]]
 _A more advanced protein database search tutorial_
 
 ## Software

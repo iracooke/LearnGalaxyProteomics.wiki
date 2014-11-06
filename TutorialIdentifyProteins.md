@@ -7,12 +7,12 @@ The data used in this tutorial were obtained from a single run on an Orbitrap El
 
 ## Step 1: Sample preparation
 
-Start by [[reading this background topic|BGSamplePrep]] about how samples are prepared for mass spec, and then note down specific sample details for the [[Organelle sample data|OrganelleSample]].
+Start by [[reading this background topic|BGSamplePrep]] about how samples are prepared for mass spec, and then note down specific sample details for the [[Organelle sample data|OrganelleOrbiBPIFilter]].
 
 ## Step 2: Access mass spec data
 
 1. Create a new history in Galaxy and name it `Organelle Tutorial`
-2. Obtain the tutorial data by [[importing it from a shared dataset|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleSample.mzML` and `UniprotMouseD_20140716.fasta`.
+2. Obtain the tutorial data by [[importing it from a shared dataset|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter.mzML` and `UniprotMouseD_20140716.fasta`.
 
 
 # Step 3: Inspect and convert formats in Galaxy
