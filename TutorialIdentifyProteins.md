@@ -12,10 +12,7 @@ Start by [[reading this background topic|BGSamplePrep]] about how samples are pr
 ## Step 2: Access mass spec data
 
 1. Create a new history in Galaxy and name it `Organelle Tutorial`
-2. Obtain the tutorial data by selecting `Shared Data` and then `Data Libraries` from the Galaxy menu.  Then select the data library named `Tutorial`
-3. Click the check box beside the dataset named `OrganelleSample.mzML` and then click the `GO` button to import it to the current history
-
-![Image of Galaxy Shared Data Library](ImportOrganelleData.png)
+2. Obtain the tutorial data by [[importing it from a shared dataset|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleSample.mzML` and `UniprotMouseD_20140716.fasta`.
 
 
 # Step 3: Inspect and convert formats in Galaxy

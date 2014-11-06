@@ -37,3 +37,14 @@ Tools that support running over multiple input files indicate this by showing a 
 After clicking the multi-file icon the display should change to allow multiple inputs to be selected.
 
 ![Screenshot for multi-file inputs](MultiFileInputs.png)
+
+## Import Tutorial Data
+
+1. Click the `Shared Data` menu at the top of Galaxy.
+2. Select the `Data Libraries`
+3. Select the data library named `Tutorial`
+4. Check boxes beside datasets to import
+5. Select the history to import to and click `Go`
+
+![Image of Galaxy Shared Data Library](ImportOrganelleData.png)
+
