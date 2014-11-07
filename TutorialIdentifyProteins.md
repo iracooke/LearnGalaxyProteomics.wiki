@@ -136,8 +136,6 @@ The `Protein Prophet` tool can be used to run a proper protein inference analysi
 2. Choose the `pepXML` formatted output from `Peptide Prophet` as input and click `Execute`
 3. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
 
-Look closely at the output file, and [[refer to this page|BGProteinProphet]] to make sure you understand the various output columns
-
 ###### Exercise
 
 > How many protein groups are present at 5% FDR
