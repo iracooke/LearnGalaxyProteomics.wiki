@@ -1,6 +1,6 @@
 #How Search Engines Work
 
-When choosing search engine parameters it can be helpful to understand the basic algorithms that most search engines share. The workflow of a typical search engine is shown in the figure below and features the following steps;
+When choosing search engine parameters it can be helpful to understand the basic algorithms that most search engines share. The workflow of a typical search engine is roughly as outlined below.  
 
 1. The next spectrum in the dataset is loaded for consideration
 2. The spectrum parent mass and the parent mass tolerance is used to select a small set of matching peptides from the database.  This is a crucial step because the number of peptides that fall within the matching mass window will determine the effective size of the search space.  It depends on many factors including
@@ -12,3 +12,6 @@ When choosing search engine parameters it can be helpful to understand the basic
 3. Each of the matching peptides is scored against the spectrum. The nature of this scoring is where search engines typically differ from each other.
 4. The highest scoring `peptide spectrum match` (PSM) is recorded along with its score.
 5. Some form of global analysis of (PSM) scores is performed in order to determine a threshold of significance
+
+There are many excellent presentations online that explain this in more detail.  Although it's old, I recommend [this presentation by Brian Searle](http://www.slideshare.net/ProteomeSoftware/interpreting-msms-results)
+

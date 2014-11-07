@@ -83,8 +83,7 @@ Precursor Ion Tolerance | `10 ppm`
 The search should run for about 5-10 minutes and will produce an output file in `X!Tandem` xml format. A much more useful format is `pepXML` so the next step in the analysis will be to run a tool to convert from tandem to pepXML.
 
 1. Select the `Tandem to pepXML` tool from the left menu of Galaxy
-2. Select the output from the previous step as input
-3. Execute
+2. Select the output from the previous step as input and click `Execute`
 
 While the search is running, read some background theory on [[how search engine's work|BGSearchEngines]].
 
