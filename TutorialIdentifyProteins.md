@@ -89,26 +89,23 @@ While the search is running, read some background theory on [[how search engine'
 
 ## Step 6: Convert Results to tabular format
 
-Although the `pepXML` format is useful as input to other tools it is not designed to be read or analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.  Tabular format also has the advantage that it can be downloaded and opened using many other programs including `Excel` and `R`.
+Although the `pepXML` format is useful as input to other tools it is not designed to be read or analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.  Tabular format also has the advantage that it can be downloaded and opened using many other programs including `Excel` and [R](http://cran.r-project.org/).
 
-1. Select the `pepXML to Table` tool
-2. Select the pepXML file produced in the previous step as input
-3. Execute
+1. Select the `pepXML to Table` tool from the `Trans Proteomic Pipeline` submenu
+2. Select the pepXML file produced in the previous step as input and click `Execute`
+
+
 
 ## Step 7: Sort tabular outputs
 
-Examine the resulting output file.  It contains many columns, of which the most interesting are probably the raw search engine score and the name of the protein from which each peptide has been derived. Note the presence of plenty of decoy proteins among the results.  These decoys should tend to have quite poor scores compared with real hits.  The `raw_score` for `X!Tandem` searches is an `E-value`.  To get push these decoys to the bottom of the list we can sort the data by `raw_score`. 
+Examine the resulting output file.  It contains many columns, of which the most interesting are probably the raw search engine score and the name of the protein from which each peptide has been derived. Note the presence of plenty of decoy proteins among the results.  These decoys should tend to have quite poor scores compared with real hits.  The `raw_score` for `X!Tandem` searches is an `E-value`.  To push these decoys to the bottom of the list we can sort the data by `raw_score`. 
 
 1. Select the `Sort` data tool from the `Filter and Sort` menu in the left pane of Galaxy
 2. Choose to sort on column `c10` 
-3. Select `Ascending order` for the sort direction (small E-values are good)
-4. Execute
+3. Select `Ascending order` for the sort direction (small E-values are good) and click `Execute`
 
 Browse the resulting dataset.  The top of the file should now have very few decoys.
 
-###### Exercise
-
-Try using the built-in plotting features of Galaxy to create a histogram of the `X!Tandem` raw scores
 
 ## Step 8: Convert raw scores to probabilities
 
@@ -117,19 +114,17 @@ Raw `X!Tandem` scores only give a rough estimate of the probability that a pepti
 If you're curious about how `Peptide Prophet` works, take a look at [this explainer](http://proteome-software.wikispaces.com/file/view/peptide_prophet_dissected.pdf), or [the original paper](http://www.proteomecenter.org/classpubs/2keller.pdf)
 
 1. Select the `Peptide Prophet` tool from the left pane of Galaxy
-2. Select the `X!Tandem` output in `pepXML` format generated earlier
-3. Change the probability threshold to 0.0 *This is so the results will be useful in later tutorials*
-4. Execute
-5. Convert the resulting `pepXML` file to tabular using the `pepXML to Table` tool.
+2. Select the `X!Tandem` output in `pepXML` format generated earlier and click `Execute`
+3. Convert the resulting `pepXML` file to tabular using the `pepXML to Table` tool.
 
 Take a look at the resulting tabular file.  Note that this time the `peptideprophet_prob` column is populated and contains numbers between 0 and 1.
 
 ###### Exercise
 
-Using Galaxy's built-in Filter tool, filter the data according to various false discovery rates (FDR). A 5% FDR corresponds to a probability of 0.95.
+> How many PSM's remain at 5% false discovery rate (FDR)? 
+> What percentage of decoys are present at 5% FDR?
 
-> How many PSM's remain at 5% FDR? 
-> What happens if you change the FDR threshold to 1%.
+To answer both these questions you will need to use tools from the `Text Manipulation` and `Filter and Sort` submenu's.  Also remember that keeping PSM's at an FDR of `5%` corresponds to a `peptideprophet_prob` of `0.95` or greater.
 
 ## Step 9: Perform Protein Inference
 
@@ -138,9 +133,8 @@ Up to this point we have looked at peptide to spectrum matches `PSMs`.  Each of 
 The `Protein Prophet` tool can be used to run a proper protein inference analysis, and assigns probabilities to individual proteins, as well as groups of related proteins.
 
 1. Select the `Protein Prophet` tool from Galaxy
-2. Choose the `pepXML` formatted output from `Peptide Prophet` as input
-3. Execute
-4. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
+2. Choose the `pepXML` formatted output from `Peptide Prophet` as input and click `Execute`
+3. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
 
 Look closely at the output file, and [[refer to this page|BGProteinProphet]] to make sure you understand the various output columns
 
