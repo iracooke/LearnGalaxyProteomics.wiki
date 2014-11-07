@@ -5,3 +5,6 @@ This table is based on our experience with instruments at LTU. If you are unsure
 Parameter | Orbitrap Elite | microTOF-Q 
 --------- | -------------- | ----------
 Parent Ion Mass Tolerance | `7ppm` | `25ppm`
+Fragment Ion Mass Tolerance | `0.5Da` | `0.05Da`
+Allowed Charges | `2,3,4+` | `1,2,3+`
+
