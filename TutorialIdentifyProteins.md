@@ -61,7 +61,7 @@ The database also includes an equal number of decoy sequences, appended at the e
 
 A large number of search engines now exist for proteomics data.  This exercise uses `X!Tandem` which is one of the fastest and most widely used. 
 
-Initiate a search on the `OrganelleSample` data as follows. 
+Initiate a search on the `Organelle` data as follows. 
 
 1. Select the MS/MS Search menu from the tool list at the left of Galaxy. 
 2. Select the `X!Tandem Search` tool.
