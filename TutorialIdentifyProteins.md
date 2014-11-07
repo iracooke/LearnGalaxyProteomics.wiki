@@ -21,14 +21,21 @@ Before doing this exercise you may want to read some background on [[Mass Spec d
 
 Mascot Generic Format (`mgf`) is the data file format preferred by the `Mascot` search engine.  It is a text based format, and is usually used only for `MS/MS` scans. This exercise asks you to use the `msconvert` tool to convert it from `mzML` to `mgf` format.
 
-After importing data (Step 2 above) the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file at text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
+After importing data (Step 2 above) the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file as text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
 
-1. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu at on the left column of Galaxy.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
+1. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
 2. Rename the resulting output to `OrganelleSample.mgf`
 3. Inspect the contents of the `mgf` file by clicking the eye icon
 
 Note that the `mgf` file is much easier to read by hand.  Each `MS/MS` spectrum appears between `BEGIN IONS` and `END IONS` statements and simply consists of (`mz`,`intensity`) pairs.  Additional summary information about the precursor (whole peptide) ion such as its mass, retention time and charge are included.  Each spectrum is also given a unique `TITLE` which can is sometimes important because certain tools will parse the title to extract scan number, original filename and/or charge.  Tools from the `Trans Proteomic Pipeline` tool suite do this, and we have created the sample data with `TITLE` values that match its expectations.
 
+###### Exercise
+
+>How many `MS/MS` scans are there in this dataset?
+	To answer this question you will need to use the `Select` tool from the `Filter and Sort` submenu to select lines matching an expression.  Then use the `Line/Word/Character` count tool from the `Text Manipulation submenu`.  Remember that for every `MS/MS` scan there is one `BEGIN IONS` and one `END IONS` statement in the `mgf` file.
+
+>How many `MS` scans are there in the dataset?
+	To answer this you will need to for the text `MS1 spectrum` within the `mzML` file.
 
 ## Step 4: Obtain a Search Database
 
