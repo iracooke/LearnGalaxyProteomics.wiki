@@ -6,15 +6,10 @@ Tutorials
 Background Topics
 
 - [[Sample Preparation|BGSamplePrep]]
-- [[Tandem Mass Spectrometry|BGTandemMassSpec]]
 - [[Data Formats|BGMSDataFormats]]
 - [[Protein Databases|BGProteinDatabases]]
 - [[Peptide Fragmentation|BGPeptideFragmentation]]
 - [[Search Engines|BGSearchEngines]]
-- [[Peptide Prophet|BGPeptideProphet]]
 - [[Galaxy Essentials|BGGalaxy]]
 
-
-Sample Datasets
-
-- [[Organelle Sample|OrganelleSample.md]]
+[[Sample Datasets|SampleData.md]]
