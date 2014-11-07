@@ -32,10 +32,12 @@ Note that the `mgf` file is much easier to read by hand.  Each `MS/MS` spectrum 
 ###### Exercise
 
 >How many `MS/MS` scans are there in this dataset?
-	To answer this question you will need to use the `Select` tool from the `Filter and Sort` submenu to select lines matching an expression.  Then use the `Line/Word/Character` count tool from the `Text Manipulation submenu`.  Remember that for every `MS/MS` scan there is one `BEGIN IONS` and one `END IONS` statement in the `mgf` file.
+
+To answer this question you will need to use the `Select` tool from the `Filter and Sort` submenu to select lines matching an expression.  Then use the `Line/Word/Character` count tool from the `Text Manipulation submenu`.  Remember that for every `MS/MS` scan there is one `BEGIN IONS` and one `END IONS` statement in the `mgf` file.
 
 >How many `MS` scans are there in the dataset?
-	To answer this you will need to for the text `MS1 spectrum` within the `mzML` file.
+
+Use the same principle as the previous exercise but search for the text `MS1 spectrum` within the `mzML` file.
 
 ## Step 4: Obtain a Search Database
 
@@ -48,6 +50,12 @@ Return to the `Tutorial` data library mentioned in the previous exercise. This t
 The database also includes an equal number of decoy sequences, appended at the end.  They have identifiers like this;
 
 >decoy_rp75404
+
+
+###### Exercise
+
+>How many non-decoy sequences are there in this database?
+
 
 ## Step 5: Run a search
 
