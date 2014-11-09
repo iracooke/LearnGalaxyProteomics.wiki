@@ -11,4 +11,4 @@ Background Topics
 - [[Search Engines|BGSearchEngines]]
 - [[Galaxy Essentials|BGGalaxy]]
 
-[[Sample Datasets|SampleData.md]]
+[[Sample Datasets|SampleData]]

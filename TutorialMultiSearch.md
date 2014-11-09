@@ -1,11 +1,8 @@
 # Improving Sensitivity with Multiple Search Engines
 
-This tutorial demonstrates how to combine results from multiple search engines into a single analysis. The key to doing this is a program called `InterProphet` (also called `iProphet`) which is described in the following [paper](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3237071/);
+This tutorial demonstrates how to combine results from multiple search engines into a single analysis. The key to doing this is a program called `InterProphet` (also called `iProphet`) which is described in [this paper](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3237071/)
 
->Shteynberg, D.; Deutsch, E.; Lam, H.; Eng, J.; Sun, Z.; Tasman, 862 N.; Mendoza, L.; Moritz, R.; Aebersold, R.; Nesvizhskii, A. I. iProphet: 863 Multi-level integrative analysis of shotgun proteomic data improves 864 peptide and protein identification rates and error estimates. Mol. Cell. 865 Proteomics 2011, 10, No. M111.007690.
-
-To demonstrate the effectiveness of this tool, we will also contruct a set of ROC curves describing the tradeoff between sensitivity and error for different search engines on their own compared with a combined search.  Unfortunately Galaxy doesn't yet have interactive plotting tools up to the task of making these curves ([its coming though](https://github.com/bgruening/galaxy-ipython)) so we will make them in [R](http://www.rstudio.com).
-
+To demonstrate the effectiveness of this tool we will run four searches using different search engines, examine the results of each engine on it's own, and compare this with a result that combines them all.
 
 ## Step 1: Organise your team
 
