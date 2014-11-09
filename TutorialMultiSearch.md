@@ -11,28 +11,20 @@ In order to run the required analyses in time you'll need to form groups of `4`.
 Each member of the team should;
 
 - Create a new workflow called `XXX Organelle Search` where `XXX` is replaced by the name of the search engine chosen by that team member.
-- [[Import tutorial data|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleQTOF.mgf` and `UniprotMouseD_20140716.fasta`.
-
-The `mgf` dataset for this tutorial was created on a Bruker `microTOF-Q` instrument.  It produces far fewer `MS/MS` spectra than the Orbitrap Elite, but because they are `TOF` spectra they have a higher mass accuracy.  The parent ion mass accuracy of the `microTOF` is lower than the `Orbitrap`.  When running searches be sure to adjust these parameters (see Step 2 for details).  In addition, it's important to perform some data cleaning on the `mgf` file. This is because Bruker software adds non-standard information to the file that is not understood by all non-bruker tools.
-
-- Prepare the `mgf` input data by running it through the `Fix Bruker mgf` tool which is under `Other Proteomics Tools`.
-- Name the fixed `mgf` file `OrganelleFixed.mgf`
+- [[Import tutorial data|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter` and `UniprotMouseD_20140716.fasta`.
 
 ## Step 2: Run searches and Create pepXML files
 
-For the most part, the same parameters can be used across all four search engines. The table below shows parameters that should be altered from their defaults.
+For the most part, the same parameters can be used across all four search engines. In all cases the input `MS/MS` file should be the `OrganelleOrbiBPIFilter` file, but this will need to be converted to `mgf` for `Mascot` and `OMSSA`.  The table below shows some important parameters.  Other parameters should be left at their defaults.
 
-Parameter | MS-GF+ | OMSSA | X!Tandem | Mascot
---------- | ------ | ----- | -------- | ------
-Search Database | UniprotMouseD_20140716 | UniprotMouseD_20140716 | UniprotMouseD_20140716 | See Below
-MSMS File | `OrganelleSample.mgf` | `OrganelleSample.mgf` | `OrganelleSample.mgf` | `OrganelleSample.mgf`
-Variable Modifications | `Oxidation M` | `Oxidation M` | `Oxidation M` | `Oxidation M`
-Fixed Modifications | `Carbamidomethyl C` | `Carbamidomethyl C` | `Carbamidomethyl C` | `Carbamidomethyl C`
-Precursor ion tolerance | `25 ppm` | `25 ppm` | `25 ppm` | `25 ppm`
-Fragment ion tolerance | `0.05 Da` | `NA` | `0.05 Da` | `0.05 Da`
-Threads | `8` | NA | `8` | NA
-Instrument | `TOF` | NA | NA | `ESI-QUAD-TOF`
-Peptide Charge | NA | NA | NA | `1+,2+ and 3+`
+Parameter Name | Value
+--------- | ------ 
+Search Database | UniprotMouseD_20140716 (Except `Mascot`)
+Variable Modifications | `Oxidation M`
+Fixed Modifications | `Carbamidomethyl C`
+Precursor ion tolerance | `25 ppm`
+Fragment ion tolerance | `0.05 Da`
+Threads | `8` or `NA`
 
 Running a `Mascot` search is slightly trickier because Mascot runs on a separate server and maintains it's own collection of search databases.
 
@@ -42,17 +34,13 @@ Running a `Mascot` search is slightly trickier because Mascot runs on a separate
 To Convert `Mascot` search results to `pepXML`
 
 - Select the `Mascot to pepXML` tool.
-- Choose your Mascot results as input and select `Uploaded Fasta file` as the `Database Source`, and select the `UniprotMouseD_20140716.fasta` file from your history.
-- Execute
+- Choose your Mascot results as input and select `Uploaded Fasta file` as the `Database Source`, and select the `UniprotMouseD_20140716.fasta` file from your history and click `Execute`
 
 Also convert `X!Tandem` results to `pepXML` using the `tandem to pepXML` tool.  Both `MS-GF+` and `OMSSA` produce `pepXML` directly so no conversion is required in those cases
 
 ## Step 3: Run Peptide Prophet
 
-For `Mascot` this step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
-For `MS-GF+` and `OMSSA` it is important that you select the option to `Use decoys to pin down the negative distribution` when running `Peptide Prophet`.  This is an essential requirement for these search engines, but is not required for `X!Tandem` and `Mascot`.
-
-**Important:** Don't forget to change the minimum probability threshold to 0.0. This will allow us to include all results (including very bad ones) in our sensitivity vs error plots.
+This step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
 
 ###### Exercise
 
@@ -112,5 +100,17 @@ Simply looking at sets of peptides identified by one or more search engines is a
 1. Select the `Interprophet` tool from the 	`Trans Proteomic Pipeline` menu in Galaxy
 2. As inputs, select all four of the `pepXML` files produced by running `Peptide Prophet` on the various search engines.
 3. Change the `Probability Threshold` to 0.0 and `Threads` to `4`. Click `Execute` to run the tool.
+
+
+
+
+###### Exercise: Using qTOF data
+
+The `mgf` dataset for this tutorial was created on a Bruker `microTOF-Q` instrument.  It produces far fewer `MS/MS` spectra than the Orbitrap Elite, but because they are `TOF` spectra they have a higher mass accuracy.  The parent ion mass accuracy of the `microTOF` is lower than the `Orbitrap`.  When running searches be sure to adjust these parameters (see Step 2 for details).  In addition, it's important to perform some data cleaning on the `mgf` file. This is because Bruker software adds non-standard information to the file that is not understood by all non-bruker tools.
+
+- Prepare the `mgf` input data by running it through the `Fix Bruker mgf` tool which is under `Other Proteomics Tools`.
+- Name the fixed `mgf` file `OrganelleFixed.mgf`
+
+
 
 
