@@ -4,7 +4,7 @@ This tutorial demonstrates how to combine results from multiple search engines i
 
 To demonstrate the effectiveness of this tool we will run four searches using different search engines, examine the results of each engine on it's own, and compare this with a result that combines them all.
 
-## Step 1: Organise your team
+### Step 1: Organise your team
 
 In order to run the required analyses in time you'll need to form groups of `4`.  Each person in the group will analyse the same file using a different search engine.  The exercise uses four search engines `X!Tandem`, `MS-GF+`, `Mascot` and `OMSSA`. At the end you'll combine your results using the sharing features of `Galaxy`.
 
@@ -13,7 +13,7 @@ Each member of the team should;
 - Create a new workflow called `XXX Organelle Search` where `XXX` is replaced by the name of the search engine chosen by that team member.
 - [[Import tutorial data|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter` and `UniprotMouseD_20140716.fasta`.
 
-## Step 2: Run searches and Create pepXML files
+### Step 2: Run searches and Create pepXML files
 
 For the most part, the same parameters can be used across all four search engines. In all cases the input `MS/MS` file should be the `OrganelleOrbiBPIFilter` file, but this will need to be converted to `mgf` for `Mascot` and `OMSSA`.  The table below shows some important parameters.  Other parameters should be left at their defaults.
 
@@ -38,7 +38,7 @@ To Convert `Mascot` search results to `pepXML`
 
 Also convert `X!Tandem` results to `pepXML` using the `tandem to pepXML` tool.  Both `MS-GF+` and `OMSSA` produce `pepXML` directly so no conversion is required in those cases
 
-## Step 3: Run Peptide Prophet
+### Step 3: Run Peptide Prophet
 
 This step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
 
@@ -52,7 +52,7 @@ Process search results for `MS-GF+`, `OMSSA`, and `Mascot` through [[Protein Pro
 
 > How many proteins are identified at a `1%` FDR by each search engine?
 
-## Step 4: Collect team results
+### Step 4: Collect team results
 
 First nominate a member of the team to collect the results from all four search engines. Take a note of this [team member's username](BGGalaxy#find-someones-exact-username).
 
@@ -64,7 +64,7 @@ First nominate a member of the team to collect the results from all four search 
 **Optional:** After this point all of the exercises require the combined datasets.  You may choose to do this as a group (sharing the same computer).  Alternatively, repeat the steps above for each team member so that everyone has access to all of the required search engine results.
 
 
-## Step 5: Use `InterProphet` to combine search engine results
+### Step 5: Use `InterProphet` to combine search engine results
 
 At this point your team should have run `4` complete searches on the `Organelle` sample data, using different search engines.  While it's somewhat interesting to note the differences in numbers of peptides identified by each engine, this diversity isn't very useful in downstream analyses, or when reporting results for a publication. `InterProphet` provides a way to integrate these analyses into a single result by updating peptide identification probabilities based on multiple lines of evidence.  This evidence can include alternative search engines, or could also include replicate runs on the same sample.
 
@@ -73,7 +73,7 @@ At this point your team should have run `4` complete searches on the `Organelle`
 3. Change the `Probability Threshold` to 0.0 and `Threads` to `4`. Click `Execute` to run the tool.
 4. Convert the resulting `pepXML` file to tabular using the `pepXML to tabular` tool.
 
-## Step 6: Examine search engine agreement
+### Step 6: Examine search engine agreement
 
 The `InterProphet` tabular output file contains updated probabilities for `PSMs` from all the search engines. Look at it by clicking the `Eye` icon in galaxy.  You should see that there are now numbers in the `interprophet_prob` column. Also note that the number of rows in this dataset is large.  That's because it keeps all the results from all four engines.  This makes it a useful file for input to a `Venn Diagram` tool.
 
@@ -92,7 +92,7 @@ Play around with this tool to get a feel for the degree of agreement between sea
 
 **Browser Troubles:** With certain browser settings the Vennt tool will not display in Galaxy.  If this happens, try enabling 'unsafe javascript' in your browser. Alternatively, try changing your web browser, and finally, if that fails downloading the `Vennt` output to your desktop.  Unzip it and open it using your browser directly.
 
-## Step 7: Run ProteinProphet
+### Step 7: Run ProteinProphet
 
 The native output from `InterProphet` is a `pepXML` file containing probabilities that can be fed into `ProteinProphet` just like a `pepXML` file from a single search engine.  To run this analysis;
 
