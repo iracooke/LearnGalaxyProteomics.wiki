@@ -22,8 +22,8 @@ Parameter Name | Value
 Search Database | UniprotMouseD_20140716 (Except `Mascot`)
 Variable Modifications | `Oxidation M`
 Fixed Modifications | `Carbamidomethyl C`
-Precursor ion tolerance | `25 ppm`
-Fragment ion tolerance | `0.05 Da`
+Precursor ion tolerance | `10 ppm`
+Fragment ion tolerance | `0.5 Da`
 Threads | `8` or `NA`
 
 Running a `Mascot` search is slightly trickier because Mascot runs on a separate server and maintains it's own collection of search databases.
@@ -44,6 +44,10 @@ This step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-s
 
 ###### Exercise
 
+> How many peptides are identified at a `1%` FDR by each search engine?
+
+###### Exercise
+
 Process search results for `MS-GF+`, `OMSSA`, and `Mascot` through [[Protein Prophet|TutorialIdentifyProteins#step-9-perform-protein-inference]], and then convert to tabular.  How to do this is covered in the [[Introductory Protein Identification Tutorial|TutorialIdentifyProteins]].
 
 > How many proteins are identified at a `1%` FDR by each search engine?
@@ -59,28 +63,25 @@ First nominate a member of the team to collect the results from all four search 
 
 **Optional:** After this point all of the exercises require the combined datasets.  You may choose to do this as a group (sharing the same computer).  Alternatively, repeat the steps above for each team member so that everyone has access to all of the required search engine results.
 
-## Step 5: Examine search engine agreement
 
-A very basic way to compare and/or combine results from multiple search engines is to create a venn diagram, showing the degree of overlap between PSM's identified using each algorithm.  To do this we first create a tabular file combining all peptides identified by all engines.  This can then be fed into the Venn diagram tool in Galaxy.
+## Step 5: Use `InterProphet` to combine search engine results
 
-1. Select the `pepXML to Tabular` tool
-2. Enable [[multi-file inputs|BGGalaxy#multi-file-inputs]] for the `Input File:` parameter, and then select all `4` of the peptide prophet results (one for each search engine).
-3. Be sure to tick the box that says `Print inverted probabilities` and then click `Execute`
-4. In order to join these `4` tables together we must first remove the header line from `3` of them. Do this using the `Remove beginning of a file` tool from the `Text Manipulation` menu.  After selecting this tool, enable [[multi-file inputs|BGGalaxy#multi-file-inputs]], and `3` of the `4` tabular results from the previous step as input. Type `1` in the number of lines to remove.
-5. Select the `Concatenate Datasets` tool from the `Text Manipulation` menu. 
-6. Select the only tabular file whose header line was not removed as the first dataset.  Then click `Add New Dataset` three times to add the three datasets which header lines removed. Run the tool and then check the resulting file. Its first few rows should look something like this;
-	
-		>protein	peptide	assumed_charge	calc_neutral_pep_mass	neutral_mass	retention_time	start_scan	end_scan	search_engine	raw_score	peptideprophet_prob	interprophet_prob
-		>sp|P63038|CH60_MOUSE	TALLDAAGVASLLTTAEAVVTEIPKEEK	3	2839.542989935298	2840.50942059936		1486	1486	MS-GF+	1.5649797E-18	0.0	
-		>sp|Q8BWT1|THIM_MOUSE	VPPETIDSVIVGNVMQSSSDAAYLAR	3	2718.35317059936	2719.330038275141		1384	1384	MS-GF+	1.3198021E-16	0.0	
-		>sp|Q8C196|CPSM_MOUSE	CEMASTGEVACFGEGIHTAFLK	3	2414.070333685298	2414.053121771235		966	966	MS-GF+	4.0255868E-16	0.0	
+At this point your team should have run `4` complete searches on the `Organelle` sample data, using different search engines.  While it's somewhat interesting to note the differences in numbers of peptides identified by each engine, this diversity isn't very useful in downstream analyses, or when reporting results for a publication. `InterProphet` provides a way to integrate these analyses into a single result by updating peptide identification probabilities based on multiple lines of evidence.  This evidence can include alternative search engines, or could also include replicate runs on the same sample.
 
-7.  Now select the `Vennt Venn Diagram` tool from the `Vis Tools` menu. Select the tabular file produced in step 6 as input and leave all other options at their defaults.  Click `Execute`.
+1. Select the `Interprophet` tool from the 	`Trans Proteomic Pipeline` menu in Galaxy
+2. As inputs, select all four of the `pepXML` files produced by running `Peptide Prophet` on the various search engines.
+3. Change the `Probability Threshold` to 0.0 and `Threads` to `4`. Click `Execute` to run the tool.
+4. Convert the resulting `pepXML` file to tabular using the `pepXML to tabular` tool.
+
+## Step 6: Examine search engine agreement
+
+The `InterProphet` tabular output file contains updated probabilities for `PSMs` from all the search engines. Look at it by clicking the `Eye` icon in galaxy.  You should see that there are now numbers in the `interprophet_prob` column. Also note that the number of rows in this dataset is large.  That's because it keeps all the results from all four engines.  This makes it a useful file for input to a `Venn Diagram` tool.
+
+Now select the `Vennt Venn Diagram` tool from the `Vis Tools` menu. Select the `InterProphet` tabular output file as input and change the `Name of column containing FDR values:` to `interprophet_prob`.  Click `Execute`.
 
 The result of the `Vennt` tool should be an html file that can be viewed by clicking the eye icon.  This should produce a nice interactive venn diagram.
 
 ![Vennt Screenshot](VenntScreenshot.png)
-
 
 Play around with this tool to get a feel for the degree of agreement between search engines.  Try varying the `FDR Threshold` parameter and also try clicking on the numbers in the sections of the `Venn Diagram` to see the relevant subsets of proteins.
 
@@ -89,28 +90,51 @@ Play around with this tool to get a feel for the degree of agreement between sea
 
 **Note:** The Vennt tool was designed to view quantitative results and shows a `logFC` value at the bottom.  For this exercise the only relevant item in the bottom table is the protein id.
 
-**Browser Troubles:** With certain browser settings the Vennt tool will not display in Galaxy.  If this happens, try changing your web browser and if that fails or is not possible try downloading the `Vennt` output to your desktop.  Unzip it and open it using your browser directly.
+**Browser Troubles:** With certain browser settings the Vennt tool will not display in Galaxy.  If this happens, try enabling 'unsafe javascript' in your browser. Alternatively, try changing your web browser, and finally, if that fails downloading the `Vennt` output to your desktop.  Unzip it and open it using your browser directly.
+
+## Step 7: Run ProteinProphet
+
+The native output from `InterProphet` is a `pepXML` file containing probabilities that can be fed into `ProteinProphet` just like a `pepXML` file from a single search engine.  To run this analysis;
+
+1. Select the `Protein Prophet` tool from Galaxy
+2. Choose the `InterProphet` `pepXML` output.
+3. Check the box that says `Inputs and from iProphet` and click `Execute`
+4. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
+
+###### Exercise
+
+> How many Proteins are identified at 1% FDR?
+> How does this compare with the results of individual search engines?
 
 
-## Step 6: Use `InterProphet` to combine search engine results
+# Conclusions
 
-Simply looking at sets of peptides identified by one or more search engines is a relatively crude way to integrate results from multiple engines.  For example, if you require that a peptide be identified by all engines you are likely to have a low false positive rate, but will also throw away many correct results.  The `Interprophet` tool provides a statistically sound method for updating probabilities on peptide identifications based on multiple lines of evidence.  This evidence can include alternative search engines, or could also include replicate runs on the same sample.
+After looking at the numbers of proteins identified by different search engines one might be tempted to make a quick judgement about which engine is better than others.  Before you make such a judgement however you might want to try re-running the tutorial using alternative data.  Our experience is that different search engines perform better with different datasets, and that the following factors play a role;
 
-
-1. Select the `Interprophet` tool from the 	`Trans Proteomic Pipeline` menu in Galaxy
-2. As inputs, select all four of the `pepXML` files produced by running `Peptide Prophet` on the various search engines.
-3. Change the `Probability Threshold` to 0.0 and `Threads` to `4`. Click `Execute` to run the tool.
-
-
-
+- Dataset pre-processing.
+- Overall dataset, and database size.
+- Instrument type
 
 ###### Exercise: Using qTOF data
 
-The `mgf` dataset for this tutorial was created on a Bruker `microTOF-Q` instrument.  It produces far fewer `MS/MS` spectra than the Orbitrap Elite, but because they are `TOF` spectra they have a higher mass accuracy.  The parent ion mass accuracy of the `microTOF` is lower than the `Orbitrap`.  When running searches be sure to adjust these parameters (see Step 2 for details).  In addition, it's important to perform some data cleaning on the `mgf` file. This is because Bruker software adds non-standard information to the file that is not understood by all non-bruker tools.
+To get a feel for search engine results look on a different dataset, try rerunning this tutorial using the `OrganelleQTOF` sample dataset (Found in the `Tutorial` shared data repository).
+
+This dataset comes as an `mgf` file, and was created on a Bruker `microTOF-Q` instrument.  It produces far fewer `MS/MS` spectra than the `Orbitrap Elite`, but because they are `TOF` spectra they have a higher mass accuracy.  The parent ion mass accuracy of the `microTOF` is lower than the `Orbitrap`.  When running searches be sure to adjust these parameters.  In addition, it's important to perform some data cleaning on the `mgf` file. This is because Bruker software adds non-standard information to the file that is not understood by all non-bruker tools.
 
 - Prepare the `mgf` input data by running it through the `Fix Bruker mgf` tool which is under `Other Proteomics Tools`.
 - Name the fixed `mgf` file `OrganelleFixed.mgf`
 
+Other parameter changes for the `OrganelleQTOF` data
+
+Parameter Name | Value
+--------- | ------ 
+Variable Modifications | `Oxidation M`
+Fixed Modifications | `Carbamidomethyl C`
+Precursor ion tolerance | `25 ppm`
+Fragment ion tolerance | `0.05 Da`
+Threads | `8` or `NA`
+Instrument | `TOF` (MS-GF) or `ESI-QUAD-TOF` (Mascot)
+Charges | `1+,2+ & 3+`
 
 
 
