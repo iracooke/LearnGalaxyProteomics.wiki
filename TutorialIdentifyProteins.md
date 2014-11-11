@@ -49,7 +49,7 @@ The database also includes an equal number of decoy sequences, appended at the e
 >decoy_rp75404
 
 
-###### Exercise
+###### Exercise 2
 
 >How many non-decoy sequences are there in this database?
 
