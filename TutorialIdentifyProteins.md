@@ -117,7 +117,7 @@ If you're curious about how `Peptide Prophet` works, take a look at [this explai
 
 Take a look at the resulting tabular file.  Note that this time the `peptideprophet_prob` column is populated and contains numbers between 0 and 1.
 
-###### Exercise
+###### Exercise 3
 
 > How many PSM's remain at 5% false discovery rate (FDR)? 
 > What percentage of decoys are present at 5% FDR?
@@ -134,11 +134,11 @@ The `Protein Prophet` tool can be used to run a proper protein inference analysi
 2. Choose the `pepXML` formatted output from `Peptide Prophet` as input and click `Execute`
 3. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
 
-###### Exercise
+###### Exercise 4
 
 > How many protein groups are present at 5% FDR
 
-###### Exercise
+###### Exercise 5
 
 1. First filter the tabular protein prophet results to 5% FDR
 2. Use the Cut columns tool from the Text Manipulation menu to extract the fourth column from the filtered protein table (contains `protein_id`). 
