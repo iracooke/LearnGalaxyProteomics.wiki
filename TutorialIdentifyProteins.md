@@ -14,19 +14,19 @@ The data used in this tutorial were obtained from a single run on an Orbitrap El
 
 ### Step 2: Inspect and convert formats in Galaxy
 
-Before doing this exercise you may want to read some background on [[Mass Spec data formats|BGMSDataFormats]]
+Before doing this step you may want to read some background on [[Mass Spec data formats|BGMSDataFormats]]
 
-Mascot Generic Format (`mgf`) is the data file format preferred by the `Mascot` search engine.  It is a text based format, and is usually used only for `MS/MS` scans. This exercise asks you to use the `msconvert` tool to convert it from `mzML` to `mgf` format.
+Mascot Generic Format (`mgf`) is the data file format preferred by the `Mascot` search engine.  It is a text based format, and is usually used only for `MS/MS` scans. This step asks you to use the `msconvert` tool to convert it from `mzML` to `mgf` format.
 
-After importing data (Step 2 above) the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file as text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
+After importing data (Step 1 above) the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file as text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
 
 1. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
 2. Rename the resulting output to `OrganelleSample.mgf`
 3. Inspect the contents of the `mgf` file by clicking the eye icon
 
-Note that the `mgf` file is much easier to read by hand.  Each `MS/MS` spectrum appears between `BEGIN IONS` and `END IONS` statements and simply consists of (`mz`,`intensity`) pairs.  Additional summary information about the precursor (whole peptide) ion such as its mass, retention time and charge are included.  Each spectrum is also given a unique `TITLE` which can is sometimes important because certain tools will parse the title to extract scan number, original filename and/or charge.  Tools from the `Trans Proteomic Pipeline` tool suite do this, and we have created the sample data with `TITLE` values that match its expectations.
+Note that the `mgf` file is much easier to read by hand.  Each `MS/MS` spectrum appears between `BEGIN IONS` and `END IONS` statements and simply consists of (`mz`,`intensity`) pairs.  Additional summary information about the precursor (whole peptide) ion such as its mass, retention time and charge are included.  Each spectrum is also given a unique `TITLE` which is sometimes important because certain tools will parse the title to extract scan number, original filename and/or charge.  Tools from the `Trans Proteomic Pipeline` tool suite do this, and we have created the sample data with `TITLE` values that match its expectations.
 
-###### Exercise
+###### Exercise 1
 
 >How many `MS/MS` scans are there in this dataset?
 
