@@ -5,17 +5,14 @@ This tutorial describes how to identify a list of proteins from tandem mass spec
 The data used in this tutorial were obtained from a single run on an Orbitrap Elite mass spectrometer.  The sample itself corresponds to a purified organelle from Mouse cells.  The aim of the tutorial will be to create a list of all proteins that can be confidently said to be present in the sample, and then to use this list to guess the identity of the "mystery" organelle.
 
 
-### Step 1: Sample preparation
 
-Start by [[reading this background topic|BGSamplePrep]] about how samples are prepared for mass spec.  This tutorial uses the [[Organelle sample data|SampleData#Organelle]].
-
-### Step 2: Access mass spec data
+### Step 1: Access mass spec data
 
 1. Create a new history in Galaxy and name it `Organelle Tutorial`
 2. Obtain the tutorial data by [[importing it from a shared dataset|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter.mzML` and `UniprotMouseD_20140716.fasta`.
 
 
-### Step 3: Inspect and convert formats in Galaxy
+### Step 2: Inspect and convert formats in Galaxy
 
 Before doing this exercise you may want to read some background on [[Mass Spec data formats|BGMSDataFormats]]
 
@@ -39,7 +36,7 @@ To answer this question you will need to use the `Select` tool from the `Filter 
 
 Use the same principle as the previous exercise but search for the text `MS1 spectrum` within the `mzML` file.
 
-### Step 4: Obtain a Search Database
+### Step 3: Obtain a Search Database
 
 Setting up a search database is a critical step.  For this tutorial we have created a database for you, but it's still worth reading some [[background on the topic|BGProteinDatabases]].
 
@@ -57,7 +54,7 @@ The database also includes an equal number of decoy sequences, appended at the e
 >How many non-decoy sequences are there in this database?
 
 
-### Step 5: Run a search
+### Step 4: Run a search
 
 A large number of search engines now exist for proteomics data.  This exercise uses `X!Tandem` which is one of the fastest and most widely used. 
 
@@ -87,7 +84,7 @@ The search should run for about 5-10 minutes and will produce an output file in 
 
 While the search is running, read some background theory on [[how search engine's work|BGSearchEngines]].
 
-### Step 6: Convert Results to tabular format
+### Step 5: Convert Results to tabular format
 
 Although the `pepXML` format is useful as input to other tools it is not designed to be read or analyzed directly. Galaxy includes a tool to convert `pepXML` into tabular (tab separated) format, which is much easier to read.  Tabular format also has the advantage that it can be downloaded and opened using many other programs including `Excel` and [R](http://cran.r-project.org/).
 
@@ -96,7 +93,7 @@ Although the `pepXML` format is useful as input to other tools it is not designe
 
 
 
-### Step 7: Sort tabular outputs
+### Step 6: Sort tabular outputs
 
 Examine the resulting output file.  It contains many columns, of which the most interesting are probably the raw search engine score and the name of the protein from which each peptide has been derived. Note the presence of plenty of decoy proteins among the results.  These decoys should tend to have quite poor scores compared with real hits.  The `raw_score` for `X!Tandem` searches is an `E-value`.  To push these decoys to the bottom of the list we can sort the data by `raw_score`. 
 
@@ -107,7 +104,7 @@ Examine the resulting output file.  It contains many columns, of which the most 
 Browse the resulting dataset.  The top of the file should now have very few decoys.
 
 
-### Step 8: Convert raw scores to probabilities
+### Step 7: Convert raw scores to probabilities
 
 Raw `X!Tandem` scores only give a rough estimate of the probability that a peptide to spectrum match (PSM) is correct. A better estimate can be obtained by running a tool that uses global statistical properties of the search to assign a probability to each PSM of being correct or incorrect.  A number of tools exist for this, and in this tutorial we use `Peptide Prophet`, which can work with a wide variety of different search engine scoring systems. It is extremely useful as it effectively converts disparate scores to the common scale of probability. A probability (of being correct) allows you to decide on an acceptable false positive rate and accept PSMs above that level. A widely used alternative to `Peptide Prophet` is [Percolator](http://per-colator.com/).
 
@@ -127,7 +124,7 @@ Take a look at the resulting tabular file.  Note that this time the `peptideprop
 
 To answer both these questions you will need to use tools from the `Text Manipulation` and `Filter and Sort` submenu's.  Also remember that keeping PSM's at an FDR of `5%` corresponds to a `peptideprophet_prob` of `0.95` or greater.
 
-### Step 9: Perform Protein Inference
+### Step 8: Perform Protein Inference
 
 Up to this point we have looked at peptide to spectrum matches `PSMs`.  Each of the peptides observed will have come from a protein sequence in the `fasta` file that we used as a database, and this protein is recorded along with the `PSM` itself in all of the result tables we've viewed so far.  Unfortunately, the process of inferring the existence of proteins based on these `PSM`s is much more complicated than that because some peptides are found in more than one protein, and of course some proteins are supported by more than one `PSM`.
 

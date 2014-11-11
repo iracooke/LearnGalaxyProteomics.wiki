@@ -7,10 +7,9 @@ A fairly typical sample preparation for MS/MS protein identification is illustra
 **Sample Prep**
 
 1. Sample containing a mixture of intact proteins
-2. Denature
-3. Deal with cysteines
-4. Digest, usually with Trypsin
-5. Peptide mixture run on Mass Spec
+2. Reduction and Alkylation
+3. Digest, usually with Trypsin
+4. Peptide mixture run on Mass Spec
 
 
 The most important features to note for downstream analysis are;

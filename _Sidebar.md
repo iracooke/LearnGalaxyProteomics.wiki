@@ -5,7 +5,6 @@ Tutorials
 
 Background Topics
 
-- [[Sample Preparation|BGSamplePrep]]
 - [[Data Formats|BGMSDataFormats]]
 - [[Protein Databases|BGProteinDatabases]]
 - [[Search Engines|BGSearchEngines]]
