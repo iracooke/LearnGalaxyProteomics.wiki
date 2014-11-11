@@ -42,11 +42,11 @@ Also convert `X!Tandem` results to `pepXML` using the `tandem to pepXML` tool.  
 
 This step is identical to [Step 8](TutorialIdentifyProteins#step-8-convert-raw-scores-to-probabilities) of the basic protein identification tutorial.
 
-###### Exercise
+###### Exercise 1
 
 > How many peptides are identified at a `1%` FDR by each search engine?
 
-###### Exercise
+###### Exercise 2
 
 Process search results for `MS-GF+`, `OMSSA`, and `Mascot` through [[Protein Prophet|TutorialIdentifyProteins#step-9-perform-protein-inference]], and then convert to tabular.  How to do this is covered in the [[Introductory Protein Identification Tutorial|TutorialIdentifyProteins]].
 
@@ -101,7 +101,7 @@ The native output from `InterProphet` is a `pepXML` file containing probabilitie
 3. Check the box that says `Inputs and from iProphet` and click `Execute`
 4. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
 
-###### Exercise
+###### Exercise 3
 
 > How many Proteins are identified at 1% FDR?
 > How does this compare with the results of individual search engines?
@@ -115,7 +115,7 @@ After looking at the numbers of proteins identified by different search engines 
 - Overall dataset, and database size.
 - Instrument type
 
-###### Exercise: Using qTOF data
+###### Exercise 4 : Using qTOF data
 
 To get a feel for search engine results look on a different dataset, try rerunning this tutorial using the `OrganelleQTOF` sample dataset (Found in the `Tutorial` shared data repository).
 
