@@ -48,7 +48,7 @@ This step is identical to [Step 7](TutorialIdentifyProteins#step-8-convert-raw-s
 
 ###### Exercise 2
 
-Process search results for `MS-GF+`, `OMSSA`, and `Mascot` through [[Protein Prophet|TutorialIdentifyProteins#step-8-perform-protein-inference]], and then convert to tabular.  How to do this is covered in the [[Introductory Protein Identification Tutorial|TutorialIdentifyProteins]].
+Process search results for `MS-GF+`, `OMSSA`, and `Mascot` through [[Protein Prophet|TutorialIdentifyProteins#step-7-perform-protein-inference]], and then convert to tabular.  How to do this is covered in the [[Introductory Protein Identification Tutorial|TutorialIdentifyProteins]].
 
 > How many proteins are identified at a `1%` FDR by each search engine?
 
