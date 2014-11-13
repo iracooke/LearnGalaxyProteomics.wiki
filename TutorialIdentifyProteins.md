@@ -36,6 +36,8 @@ Note that the `mgf` file is much easier to read by hand than the `mzML` file.  E
 
 ###### Exercise 2
 
+This exercise and several future ones use the technique of selecting and counting lines that match a pattern.  Galaxy workflows are a way to make repetitive tasks like this much easier.  You may wish to [[follow these instructions|BGCreateFindCountItemsWorkflow]] to create a tiny workflow called `Find and Count Items`.
+
 >How many `MS/MS` scans are there in this dataset?
 
 Use the same technique you used for the previous exercise but remember that for every `MS/MS` scan there is one `BEGIN IONS` statement in the `mgf` file.
@@ -54,9 +56,11 @@ The database also includes an equal number of decoy sequences, appended at the e
 >decoy_rp75404
 
 
-###### Exercise 2
+###### Exercise 3
 
->How many non-decoy sequences are there in this database?
+>How many decoy sequences are there in this database?
+
+>How many non-decoys are there?
 
 
 ### Step 4: Run a search
