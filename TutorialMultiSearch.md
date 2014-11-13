@@ -64,7 +64,7 @@ First nominate a member of the team to collect the results from all four search 
 **Optional:** After this point all of the exercises require the combined datasets.  You may choose to do this as a group (sharing the same computer).  Alternatively, repeat the steps above for each team member so that everyone has access to all of the required search engine results.
 
 
-### Step 5: Use `InterProphet` to combine search engine results
+### Step 5: Use InterProphet to combine search engine results
 
 At this point your team should have run `4` complete searches on the `Organelle` sample data, using different search engines.  While it's somewhat interesting to note the differences in numbers of peptides identified by each engine, this diversity isn't very useful in downstream analyses, or when reporting results for a publication. `InterProphet` provides a way to integrate these analyses into a single result by updating peptide identification probabilities based on multiple lines of evidence.  This evidence can include alternative search engines, or could also include replicate runs on the same sample.
 

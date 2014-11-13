@@ -8,7 +8,7 @@ The data used in this tutorial were obtained from a single run on an Orbitrap El
 
 ### Step 1: Access mass spec data
 
-1. Create a new history in Galaxy and name it `Organelle Tutorial`
+1. [[Create a new history|BGGalaxy#create-a-new-history]] in Galaxy and name it `Organelle Tutorial`
 2. Obtain the tutorial data by [[importing it from a shared dataset|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter.mzML` and `UniprotMouseD_20140716.fasta`.
 
 

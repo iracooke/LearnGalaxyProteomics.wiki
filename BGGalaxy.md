@@ -2,6 +2,11 @@
 
 This background wiki gives very brief guides on performing specific tasks in Galaxy.  For much more extensive documentation including many videos, online tutorials and discussion forums please [consult the galaxy wiki](https://wiki.galaxyproject.org/).
 
+## Create a new History
+
+1. Click the `History Options` menu (cog icon) in the top-right corner of Galaxy.
+2. Select `Create new`
+3. The new history will be called "Unnamed History". Click its title to rename it.
 
 ## Find someone's exact username
 
