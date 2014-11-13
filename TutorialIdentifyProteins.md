@@ -11,30 +11,35 @@ The data used in this tutorial were obtained from a single run on an Orbitrap El
 1. [[Create a new history|BGGalaxy#create-a-new-history]] in Galaxy and name it `Organelle Tutorial`
 2. Obtain the tutorial data by [[importing it from a shared dataset|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter.mzML` and `UniprotMouseD_20140716.fasta`.
 
+After importing data the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file as text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
 
-### Step 2: Inspect and convert formats in Galaxy
+Now try searching for the text `MS1 spectrum` in the page using your web browser's search function.  Looking closely you should see that this text appears once for every `MS1` spectrum in the file.  The file is large though and the browser can only see the first megabyte of it. 
+
+###### Exercise 1
+
+>How many `MS` scans are there in this dataset?
+
+To answer this question you will need to use the `Select` tool from the `Filter and Sort` submenu to select lines matching the text `MS1 spectrum` in the whole file.  Then use the `Line/Word/Character` tool from the `Text Manipulation submenu` to count the number of lines returned by running the `Select` tool.
+
+
+### Step 2: Convert formats
 
 Before doing this step you may want to read some background on [[Mass Spec data formats|BGMSDataFormats]]
 
-Mascot Generic Format (`mgf`) is the data file format preferred by the `Mascot` search engine.  It is a text based format, and is usually used only for `MS/MS` scans. This step asks you to use the `msconvert` tool to convert it from `mzML` to `mgf` format.
-
-After importing data (Step 1 above) the Organelle Sample data should appear in your history as an `mzML` file. Click the eye icon on the history item to view the `mzML` file as text.  The file is almost impossible to read by hand but if you look closely you can see that information about pre-processing steps performed by `msconvert` is embedded in the file.  This can be useful if you ever receive data of unknown providence.
+Mascot Generic Format (`mgf`) is the data file format preferred by the `Mascot` search engine.  It is a text based format, and is usually used _only for `MS/MS` scans_. This step asks you to use the `msconvert` tool to convert it from `mzML` to `mgf` format.
 
 1. Select the `msconvert3` tool from within the `Mass Spec Data Conversion` submenu.  Then select `mzML` as the input type and `mgf` as the output type before clicking`Execute`.
 2. [[Rename|BGGalaxy#rename-a-history-item]] the resulting output to `OrganelleSample.mgf`
 3. Inspect the contents of the `mgf` file by clicking the eye icon
 
-Note that the `mgf` file is much easier to read by hand.  Each `MS/MS` spectrum appears between `BEGIN IONS` and `END IONS` statements and simply consists of (`mz`,`intensity`) pairs.  Additional summary information about the precursor (whole peptide) ion such as its mass, retention time and charge are included.  Each spectrum is also given a unique `TITLE` which is sometimes important because certain tools will parse the title to extract scan number, original filename and/or charge.  Tools from the `Trans Proteomic Pipeline` tool suite do this, and we have created the sample data with `TITLE` values that match its expectations.
+Note that the `mgf` file is much easier to read by hand than the `mzML` file.  Each `MS/MS` spectrum appears between `BEGIN IONS` and `END IONS` statements and simply consists of (`mz`,`intensity`) pairs.  Additional summary information about the precursor (whole peptide) ion such as its mass, retention time and charge are included. 
 
-###### Exercise 1
+###### Exercise 2
 
 >How many `MS/MS` scans are there in this dataset?
 
-To answer this question you will need to use the `Select` tool from the `Filter and Sort` submenu to select lines matching an expression.  Then use the `Line/Word/Character` count tool from the `Text Manipulation submenu`.  Remember that for every `MS/MS` scan there is one `BEGIN IONS` and one `END IONS` statement in the `mgf` file.
+Use the same technique you used for the previous exercise but remember that for every `MS/MS` scan there is one `BEGIN IONS` statement in the `mgf` file.
 
->How many `MS` scans are there in the dataset?
-
-Use the same principle as the previous exercise but search for the text `MS1 spectrum` within the `mzML` file.
 
 ### Step 3: Obtain a Search Database
 
