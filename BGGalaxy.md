@@ -8,6 +8,25 @@ This background wiki gives very brief guides on performing specific tasks in Gal
 2. Select `Create new`
 3. The new history will be called "Unnamed History". Click its title to rename it.
 
+## Import Tutorial Data
+
+1. Click the `Shared Data` menu at the top of Galaxy.
+2. Select the `Data Libraries`
+3. Select the data library named `Tutorial`
+4. Check boxes beside datasets to import
+5. Select the history to import to and click `Go`
+6. After importing you may need to click `Analyze Data` in the top menu of Galaxy to return to your current history
+
+![Image of Galaxy Shared Data Library](ImportOrganelleData.png)
+
+## Rename a history item
+
+1. Locate the item in your history and click its pencil icon
+2. Enter a new name in the `Name:` field and click `Save`
+
+![Image of renaming a history item](EditHistoryItem.png)
+
+
 ## Find someone's exact username
 
 Click the `User` menu at the top of Galaxy.  The menu that appears will show the currently logged in username
@@ -42,14 +61,3 @@ Tools that support running over multiple input files indicate this by showing a 
 After clicking the multi-file icon the display should change to allow multiple inputs to be selected.
 
 ![Screenshot for multi-file inputs](MultiFileInputs.png)
-
-## Import Tutorial Data
-
-1. Click the `Shared Data` menu at the top of Galaxy.
-2. Select the `Data Libraries`
-3. Select the data library named `Tutorial`
-4. Check boxes beside datasets to import
-5. Select the history to import to and click `Go`
-
-![Image of Galaxy Shared Data Library](ImportOrganelleData.png)
-
