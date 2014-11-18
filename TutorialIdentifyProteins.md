@@ -36,11 +36,11 @@ Note that the `mgf` file is much easier to read by hand than the `mzML` file.  E
 
 ###### Exercise 2
 
-This exercise and several future ones use the technique of selecting and counting lines that match a pattern.  Galaxy workflows are a way to make repetitive tasks like this much easier.  You may wish to [[follow these instructions|BGCreateFindCountItemsWorkflow]] to create a tiny workflow called `Find and Count Items`.
+This exercise and several future ones use the technique of selecting and counting lines that match a pattern.  Galaxy workflows are a way to make repetitive tasks like this much easier.  You may wish to [[follow these instructions|BGCreateFindCountItemsWorkflow]] to create a tiny workflow called `Find and Count Items` to make subsequent exercises easier.
 
 >How many `MS/MS` scans are there in this dataset?
 
-Use the same technique you used for the previous exercise but remember that for every `MS/MS` scan there is one `BEGIN IONS` statement in the `mgf` file.
+Use the same technique you used for the previous exercise (or your workflow). Remember that for every `MS/MS` scan there is one `BEGIN IONS` statement in the `mgf` file.
 
 
 ### Step 3: Obtain a Search Database
@@ -51,16 +51,14 @@ Return to the `Tutorial` data library mentioned in the previous exercise. This t
 
 >sp|Q9CQV8|1433B_MOUSE
 
-The database also includes an equal number of decoy sequences, appended at the end.  They have identifiers like this;
+The database also includes decoy sequences, appended at the end.  They have identifiers like this;
 
 >decoy_rp75404
 
 
 ###### Exercise 3
 
->How many decoy sequences are there in this database?
-
->How many non-decoys are there?
+>What is the ratio of decoys to non-decoys in the dataabase?
 
 
 ### Step 4: Run a search
@@ -69,7 +67,7 @@ A large number of search engines now exist for proteomics data.  This exercise u
 
 Initiate a search on the `Organelle` data as follows. 
 
-1. Select the MS/MS Search menu from the tool list at the left of Galaxy. 
+1. Select the MS/MS Search submenu from the tool list at the left of Galaxy. 
 2. Select the `X!Tandem Search` tool.
 3. Enter parameters as shown in the table below (leave all others at their defaults)
 4. Click Execute
@@ -88,7 +86,7 @@ Precursor Ion Tolerance | `10 ppm`
 
 The search should run for about 5-10 minutes and will produce an output file in `X!Tandem` xml format. A much more useful format is `pepXML` so the next step in the analysis will be to run a tool to convert from tandem to pepXML.
 
-1. Select the `Tandem to pepXML` tool from the left menu of Galaxy
+1. Select the `Tandem to pepXML` tool from the `MS/MS Search` submenu
 2. Select the output from the previous step as input and click `Execute`
 
 While the search is running, read some background theory on [[how search engine's work|BGSearchEngines]].
@@ -100,14 +98,18 @@ Although the `pepXML` format is useful as input to other tools it is not designe
 1. Select the `pepXML to Table` tool from the `Trans Proteomic Pipeline` submenu
 2. Select the pepXML file produced in the previous step as input and click `Execute`
 
+To get the most out of tabular files it is often necessary to know the column number corresponding to columns of interest.  Explore the column assignments in your tabular file by clicking on its title in your galaxy history.  This will show extra details about the item, including a handy preview where column numbers are displayed.
 
+###### Exercise 4
+
+>In what column number is the `assumed_charge` of peptides in the `pepXML` tabular file.
 
 ### Step 6: Sort tabular outputs
 
 Examine the resulting output file.  It contains many columns, of which the most interesting are probably the raw search engine score and the name of the protein from which each peptide has been derived. Note the presence of plenty of decoy proteins among the results.  These decoys should tend to have quite poor scores compared with real hits.  The `raw_score` for `X!Tandem` searches is an `E-value`.  To push these decoys to the bottom of the list we can sort the data by `raw_score`. 
 
 1. Select the `Sort` data tool from the `Filter and Sort` menu in the left pane of Galaxy
-2. Choose to sort on column `c10` 
+2. Choose to sort on `raw_score`.  This is column `c10` 
 3. Select `Ascending order` for the sort direction (small E-values are good) and click `Execute`
 
 Browse the resulting dataset.  The top of the file should now have very few decoys.
@@ -119,19 +121,22 @@ Raw `X!Tandem` scores only give a rough estimate of the probability that a pepti
 
 If you're curious about how `Peptide Prophet` works, take a look at [this explainer](http://proteome-software.wikispaces.com/file/view/peptide_prophet_dissected.pdf), or [the original paper](http://www.proteomecenter.org/classpubs/2keller.pdf)
 
-1. Select the `Peptide Prophet` tool from the left pane of Galaxy
-2. Select the `X!Tandem` output in `pepXML` format generated earlier and click `Execute`
+1. Select the `Peptide Prophet` tool from the `Trans Proteomic Pipeline` submenu
+2. Select the `X!Tandem` output in `pepXML` format generated earlier as input
 3. Check the box that says `Use decoys to pin down the negative distribution`.  This is optional for `X!Tandem` and `Mascot` but essential for `OMSSA` and `MS-GF+`.
 4. Enter `4` into the `Threads` parameter box. Click `Execute`
 
 Take a look at the resulting tabular file.  Note that this time the `peptideprophet_prob` column is populated and contains numbers between 0 and 1.
 
-###### Exercise 3
+###### Exercise 5
 
 > How many PSM's remain at 5% false discovery rate (FDR)? 
 > What percentage of decoys are present at 5% FDR?
 
-To answer both these questions you will need to use tools from the `Text Manipulation` and `Filter and Sort` submenu's.  Also remember that keeping PSM's at an FDR of `5%` corresponds to a `peptideprophet_prob` of `0.95` or greater.
+To answer the first question you will need to the `Filter` tool from the `Filter and Sort` submenu. Also remember that keeping PSM's at an FDR of `5%` corresponds to a `peptideprophet_prob` of `0.95` or greater.  The syntax for "great than or equal to" in the `Filter` tool is `>=`.
+
+To answer the second question you will need to use the `Select` tool from the `Filter and Sort` submenu.
+
 
 ### Step 8: Perform Protein Inference
 
@@ -143,11 +148,15 @@ The `Protein Prophet` tool can be used to run a proper protein inference analysi
 2. Choose the `pepXML` formatted output from `Peptide Prophet` as input and click `Execute`
 3. Convert the resulting `protXML` to tabular using the `protXML to Table` tool.
 
-###### Exercise 4
+###### Exercise 6
 
 > How many protein groups are present at 5% FDR
 
-###### Exercise 5
+###### Exercise 7
+
+Read over [[these notes|BGProteinProphet]] on Protein Prophet output.  Explore your output to find examples of different kinds of Protein groupings.
+
+###### Exercise 8
 
 1. First filter the tabular protein prophet results to 5% FDR
 2. Use the Cut columns tool from the Text Manipulation menu to extract the fourth column from the filtered protein table (contains `protein_id`). 
