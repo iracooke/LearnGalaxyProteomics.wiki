@@ -157,6 +157,10 @@ The `Protein Prophet` tool can be used to run a proper protein inference analysi
 
 Read over [[these notes|BGProteinProphet]] on Protein Prophet output.  Explore your output to find examples of different kinds of Protein groupings.
 
+### Step 9: Functional enrichment analysis
+
+This step will allow you to discover the identity of the Organelle that was used to create the sample.  We use the DAVID functional enrichment tool (a web based tool) to discover protein functional groups that are over-represented in the sample compared with a background of the entire Mouse proteome.  
+
 ###### Exercise 8
 
 1. First filter the tabular protein prophet results to 5% FDR
