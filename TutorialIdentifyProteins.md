@@ -151,7 +151,7 @@ The `Protein Prophet` tool can be used to run a proper protein inference analysi
 
 ###### Exercise 6
 
-> How many protein groups are present at 5% FDR
+> How many proteins are present at 5% FDR
 
 ###### Exercise 7
 
