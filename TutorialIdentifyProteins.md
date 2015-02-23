@@ -58,7 +58,7 @@ The database also includes decoy sequences, appended at the end.  They have iden
 
 ###### Exercise 3
 
->What is the ratio of decoys to non-decoys in the dataabase?
+>What is the ratio of decoys to non-decoys in the database?
 
 
 ### Step 4: Run a search
