@@ -4,7 +4,7 @@ In a perfect experiment we would obtain fragment ions for all the `b,y` pairs of
 
 ## Large vs Small Database
 
-Since it is impossible to detect a peptide unless it is present in the search database, one might consider using a very large database such as the full content of `NCBInr`.  There are two problems with this.  The most important is that the sensiviity of a search goes down as the search space goes up, which means that searches on large databases often return far fewer hits.  Another, more practical issue is that searching a large database often takes an extremely long time, and might even crash your search engine. 
+Since it is impossible to detect a peptide unless it is present in the search database, one might consider using a very large database such as the full content of `NCBInr`.  There are two problems with this.  The most important is that the sensivity of a search goes down as the search space goes up, which means that searches on large databases often return far fewer hits.  Another, more practical issue is that searching a large database often takes an extremely long time, and might even crash your search engine. 
 
 Note that very small databases can also cause problems.  In particular, some search engines, and most search engine post-processing statistical tools attempt to model the shape of peptide-sequence-match (PSM) score distributions.  With a very small database (or with very few spectra) it may not be possible to model these distributions accurately.  In most practical situations this is not an issue.
 
