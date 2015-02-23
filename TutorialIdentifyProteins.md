@@ -171,6 +171,6 @@ This step will allow you to discover the identity of the Organelle that was used
 6. Choose `Uniprot_ID` as the identifier type
 7. Choose `Gene List` as the list type
 8. Submit
-9. Examine Functional clusters
+9. Once the results are back, click the button that says "Functional Annotation Clustering"
 
 > What organelle was contained in the sample?
