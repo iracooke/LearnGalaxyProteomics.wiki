@@ -1,6 +1,6 @@
 # Identifying Proteins from Tandem Mass Spec
 
-This tutorial describes how to identify a list of proteins from tandem mass spectrometry data. Analyses of this type are a fundamental part of most proteomics studies since little can be done without at least identifying the proteins present.  This analysis sometimes refered to as "protein database search" or even "protein sequencing", although (as shown below) amino acid sequences are not obtained _de novo_ with this method.
+This tutorial describes how to identify a list of proteins from tandem mass spectrometry data. Analyses of this type are a fundamental part of most proteomics studies since little can be done without at least identifying the proteins present.  This analysis is sometimes refered to as "protein database search" or even "protein sequencing", although (as shown below) amino acid sequences are not obtained _de novo_ with this method.
 
 The data used in this tutorial were obtained from a single run on an Orbitrap Elite mass spectrometer.  The sample itself corresponds to a purified organelle from Mouse cells.  The aim of the tutorial will be to create a list of all proteins that can be confidently said to be present in the sample, and then to use this list to guess the identity of the "mystery" organelle.
 
