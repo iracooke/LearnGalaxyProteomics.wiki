@@ -61,3 +61,13 @@ Tools that support running over multiple input files indicate this by showing a 
 After clicking the multi-file icon the display should change to allow multiple inputs to be selected.
 
 ![Screenshot for multi-file inputs](MultiFileInputs.png)
+
+## Saved Histories
+
+To view a list of your saved histories click the `History Options` menu (cog icon) in the top-right corner of Galaxy and select `Saved Histories`
+Once the list of your histories appears you can switch to a history by clicking it. You can also use this view to delete histories or organise them by tags
+
+![Screenshot saved histories](SavedHistories.png)
+
+
+

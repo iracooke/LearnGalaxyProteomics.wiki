@@ -2,16 +2,17 @@
 
 This tutorial demonstrates how to combine results from multiple search engines into a single analysis. The key to doing this is a program called `InterProphet` (also called `iProphet`) which is described in [this paper](http://www.ncbi.nlm.nih.gov/pmc/articles/PMC3237071/)
 
-To demonstrate the effectiveness of this tool we will run four searches using different search engines, examine the results of each engine on it's own, and compare this with a result that combines them all.
+To demonstrate the use of this tool we will run four searches using different search engines, examine the results of each engine on it's own, and compare this with a result that combines them all.
 
 ### Step 1: Organise your team
 
-In order to run the required analyses in time you'll need to form groups of `4`.  Each person in the group will analyse the same file using a different search engine.  The exercise uses four search engines `X!Tandem`, `MS-GF+`, `Mascot` and `OMSSA`. At the end you'll combine your results using the sharing features of `Galaxy`.
+In order to run the required analyses in time you'll need to form groups of `2`.  Each person in the group will analyse the same file using different search engines.  The exercise uses four search engines `X!Tandem`, `MS-GF+`, `Mascot` and `OMSSA`. At the end you'll combine your results using the sharing features of `Galaxy`.  One person should run analyses using `X!Tandem` and `Mascot` and the other `MS-GF+` and `OMSSA`.
 
 Each member of the team should;
 
-- Create a new workflow called `XXX Organelle Search` where `XXX` is replaced by the name of the search engine chosen by that team member.
-- [[Import tutorial data|BGGalaxy#import-tutorial-data]].  The datasets to import are `OrganelleOrbiBPIFilter` and `UniprotMouseD_20140716.fasta`.
+- Create a new history called `XXX Organelle Search` where `XXX` is replaced by the name of the search engine chosen by that team member.
+- [[Import tutorial data|BGGalaxy#import-tutorial-data]] into the newly created history.  The datasets to import are `OrganelleOrbiBPIFilter` and `UniprotMouseD_20140716.fasta`.
+- If working in groups of `2` you will each need to run a second search engine.  Once your first search is running repeat the steps above to create another history for your second engine.  You can switch between histories easily by selecting [[Saved Histories|BGGalaxy#saved-histories]] from the history options menu.
 
 ### Step 2: Run searches and Create pepXML files
 

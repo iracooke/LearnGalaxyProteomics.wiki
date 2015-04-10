@@ -117,7 +117,7 @@ Browse the resulting dataset.  The top of the file should now have very few deco
 
 ### Step 7: Convert raw scores to probabilities
 
-Raw `X!Tandem` scores only give a rough estimate of the probability that a peptide to spectrum match (PSM) is correct. A better estimate can be obtained by running a tool that uses global statistical properties of the search to assign a probability to each PSM of being correct or incorrect.  A number of tools exist for this, and in this tutorial we use `Peptide Prophet`, which can work with a wide variety of different search engine scoring systems. It is extremely useful as it effectively converts disparate scores to the common scale of probability. A probability (of being correct) allows you to decide on an acceptable false positive rate and accept PSMs above that level. A widely used alternative to `Peptide Prophet` is [Percolator](http://per-colator.com/).
+Raw `X!Tandem` scores only give a rough estimate of the probability that a peptide to spectrum match (PSM) is correct. A better estimate can be obtained by running a tool that uses global statistical properties of the search to assign a probability to each PSM of being correct or incorrect.  A number of tools exist for this, and in this tutorial we use `Peptide Prophet`, which can work with a wide variety of different search engine scoring systems. It is extremely useful as it effectively converts disparate scores to the common scale of probability. The probabilities produced by `Peptide Prophet` can be used to set a threshold for acceptance.  For example we could decide to accept only PSM's with a probability greater than 0.95. Note that this is not the same as the False Discovery Rate which is computed by taking (1-p) for all the accepted PSM's and dividing by the total number of accepted PSM's. A widely used alternative to `Peptide Prophet` is [Percolator](http://per-colator.com/).
 
 If you're curious about how `Peptide Prophet` works, take a look at [this explainer](http://proteome-software.wikispaces.com/file/view/peptide_prophet_dissected.pdf), or [the original paper](http://www.proteomecenter.org/classpubs/2keller.pdf)
 
@@ -131,10 +131,11 @@ Take a look at the resulting tabular file.  Note that this time the `peptideprop
 
 ###### Exercise 5
 
-> How many PSM's remain at 5% false discovery rate (FDR)? 
-> What percentage of decoys are present at 5% FDR?
+> How many PSM's have a peptideprophet probability greater than 0.95 ?
+> How many decoys have a peptideprophet probability greater than 0.95 ?
 
-To answer the first question you will need to the `Filter` tool from the `Filter and Sort` submenu. Also remember that keeping PSM's at an FDR of `5%` corresponds to a `peptideprophet_prob` of `0.95` or greater.  The syntax for "great than or equal to" in the `Filter` tool is `>=`.
+
+To answer the first question you will need to the `Filter` tool from the `Filter and Sort` submenu. Also remember that Peptide Prophet probability is given in a column called `peptideprophet_prob`.  The syntax for "greater than or equal to" in the `Filter` tool is `>=`.
 
 To answer the second question you will need to use the `Select` tool from the `Filter and Sort` submenu.
 
@@ -151,7 +152,7 @@ The `Protein Prophet` tool can be used to run a proper protein inference analysi
 
 ###### Exercise 6
 
-> How many proteins are present at 5% FDR
+> How many proteins protein prophet probability greater than 0.95 ?
 
 ###### Exercise 7
 
@@ -159,11 +160,11 @@ Read over [[these notes|BGProteinProphet]] on Protein Prophet output.  Explore y
 
 ### Step 9: Functional enrichment analysis
 
-This step will allow you to discover the identity of the Organelle that was used to create the sample.  We use the DAVID functional enrichment tool (a web based tool) to discover protein functional groups that are over-represented in the sample compared with a background of the entire Mouse proteome.  
+This step will allow you to discover the identity of the Organelle that was used to create the sample.  We use the DAVID functional enrichment tool (a web based tool) to discover protein functional groups that are over-represented in the sample compared with a background of the entire Mouse proteome.
 
 ###### Exercise 8
 
-1. First filter the tabular protein prophet results to 5% FDR
+1. First filter the tabular protein prophet results to protein prophet probability greater than or equal to 0.95
 2. Use the Cut columns tool from the Text Manipulation menu to extract the fourth column from the filtered protein table (contains `protein_id`). 
 3. Download this file to your desktop and rename it to `organelle.txt`
 4. Open the [David Functional enrichment analysis tool](http://david.abcc.ncifcrf.gov/summary.jsp). 
