@@ -45,25 +45,25 @@ This step is identical to [Step 7](TutorialIdentifyProteins#step-7-convert-raw-s
 
 ###### Exercise 1
 
-> How many peptides are identified at a `1%` FDR by each search engine?
+> How many peptides are identified with peptide prophet probability better than 0.99 by each search engine?
+> How many decoys are included in the identified set of PSM's for each search engine
 
 ###### Exercise 2
 
-Process search results for `MS-GF+`, `OMSSA`, and `Mascot` through [[Protein Prophet|TutorialIdentifyProteins#step-8-perform-protein-inference]], and then convert to tabular.  How to do this is covered in the [[Introductory Protein Identification Tutorial|TutorialIdentifyProteins]].
+Process search results for each search engine through [[Protein Prophet|TutorialIdentifyProteins#step-8-perform-protein-inference]], and then convert to tabular.  How to do this is covered in the [[Introductory Protein Identification Tutorial|TutorialIdentifyProteins]].
 
-> How many proteins are identified at a `1%` FDR by each search engine?
+> How many proteins are identified at better than 0.99 protein prophet probability by each search engine?
 
 ### Step 4: Collect team results
 
-First nominate a member of the team to collect the results from all four search engines. Take a note of this [team member's username](BGGalaxy#find-someones-exact-username).
+Each team member should take a note of the [galaxy username](BGGalaxy#find-someones-exact-username) for each other member.
 
-1. The nominated team member should create a new History and name it "Organelle Multi-Search Collected"
-2. Each other team member should [share their history](BGGalaxy#share-a-history) (the one containing their search engine results) with the nominated person.
-3. The team member collecting results should now be able to [import these histories](BGGalaxy#import-a-history)
-4. Once the histories are imported the nominated team member should [copy datasets](BGGalaxy#copy-datasets) from the imported histories in the history created in step 1.  The only datasets that need to be copied are the `Peptide Prophet` results from each search engine (in `pepXML` format, not tabular). 
+1. Each team member should [share their histories](BGGalaxy#share-a-history) containing the searches they did with all other members of the team.
+2. Each team member should now be able to [import the histories](BGGalaxy#import-a-history) of other team members
+3. Each team member should create another new history called "Organelle Multi-search Collected".
+4. Use the [copy datasets](BGGalaxy#copy-datasets) feature in Galaxy to copy the `Peptide Prophet` results (in `pepXML` format) from each search engine into the new history named "Organelle Multi-search Collected". 
 
-**Optional:** After this point all of the exercises require the combined datasets.  You may choose to do this as a group (sharing the same computer).  Alternatively, repeat the steps above for each team member so that everyone has access to all of the required search engine results.
-
+At this point each team member should have all the required datasets to proceed with the remaining exercises on their own.
 
 ### Step 5: Use InterProphet to combine search engine results
 
@@ -104,7 +104,7 @@ The native output from `InterProphet` is a `pepXML` file containing probabilitie
 
 ###### Exercise 3
 
-> How many Proteins are identified at 1% FDR?
+> How many Proteins are identified with protein prophet probabilities of greater than 0.99?
 > How does this compare with the results of individual search engines?
 
 
@@ -116,7 +116,7 @@ After looking at the numbers of proteins identified by different search engines 
 - Overall dataset, and database size.
 - Instrument type
 
-###### Exercise 4 : Using qTOF data
+###### Exercise 4 : Using qTOF data (Optional)
 
 To get a feel for search engine results look on a different dataset, try rerunning this tutorial using the `OrganelleQTOF` sample dataset (Found in the `Tutorial` shared data repository).
 
