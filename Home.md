@@ -16,6 +16,9 @@ _Introduces fundamentals of protein database search_
 [[Enhanced database search with Multiple Search Engines|TutorialMultiSearch]]
 _A more advanced protein database search tutorial_
 
+[[Using PeptideShaker and SearchGUI to search a custom protein database|TutorialPeptideShaker]]
+_A practical introduction to database search using a tool that automates most steps and provides a graphical interface_
+
 ## Software
 
 This wiki shows analyses that can be run using free software that works with the [Galaxy](http://galaxyproject.org/) platform.  At present, most of the software is based on the [Trans Proteomic Pipeline](http://en.wikipedia.org/wiki/Trans-Proteomic_Pipeline), and [ProteoWizard](http://proteowizard.sourceforge.net) software suites as well as the search engines [Mascot](http://www.matrixscience.com/search_form_select.html), [X!Tandem](http://www.thegpm.org/tandem/), [MS-GF+](http://proteomics.ucsd.edu/software-tools/ms-gf/), and [OMSSA](http://www.ncbi.nlm.nih.gov/pubmed/15473683). It was selected because it is widely used, provides good results if used properly, and works well with Galaxy.
