@@ -46,6 +46,7 @@ This step is identical to [Step 7](TutorialIdentifyProteins#step-7-convert-raw-s
 ###### Exercise 1
 
 > How many peptides are identified with peptide prophet probability better than 0.99 by each search engine?
+
 > How many decoys are included in the identified set of PSM's for each search engine
 
 ###### Exercise 2
