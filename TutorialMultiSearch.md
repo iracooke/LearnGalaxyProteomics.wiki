@@ -47,7 +47,7 @@ This step is identical to [Step 7](TutorialIdentifyProteins#step-7-convert-raw-s
 
 > How many peptides are identified with peptide prophet probability better than 0.99 by each search engine?
 
-> How many decoys are included in the identified set of PSM's for each search engine
+> How many decoys are included in the identified set of PSM's for each search engine?
 
 ###### Exercise 2
 
@@ -66,33 +66,43 @@ Each team member should take a note of the [galaxy username](BGGalaxy#find-someo
 
 At this point each team member should have all the required datasets to proceed with the remaining exercises on their own.
 
-### Step 5: Use InterProphet to combine search engine results
+### Step 5: Examine search engine agreement
 
-At this point your team should have run `4` complete searches on the `Organelle` sample data, using different search engines.  While it's somewhat interesting to note the differences in numbers of peptides identified by each engine, this diversity isn't very useful in downstream analyses, or when reporting results for a publication. `InterProphet` provides a way to integrate these analyses into a single result by updating peptide identification probabilities based on multiple lines of evidence.  This evidence can include alternative search engines, or could also include replicate runs on the same sample.
+In order to cross examine the PSM's identified by each search engine we need to join together the `4` pepXML outputs into a single tabular file. This can then be used as input to a `Venn` diagram tool.  This is a somewhat tedious process so it's best to automate it with a workflow.  You can find and use this workflow as follows;
 
-1. Select the `Interprophet` tool from the 	`Trans Proteomic Pipeline` menu in Galaxy
-2. As inputs, select all four of the `pepXML` files produced by running `Peptide Prophet` on the various search engines.
-3. Change the `Probability Threshold` to 0.0 and `Threads` to `4`. Click `Execute` to run the tool.
-4. Convert the resulting `pepXML` file to tabular using the `pepXML to tabular` tool.
+- Select the `Shared Data` menu in Galaxy and then click `Published Workflows`
+- You should see a workflow called `Join4PepXMLs`.  Import this workflow by clicking its icon and selectin `import`
+- Now click the `Workflow` menu in Galaxy and find the `imported: Join4PepXMLs` workflow.
+- Click the workflow and select `Run`
+- Populate the `4` workflow inputs with the `4` pepXML files produced in the team exercise and click `Run`.
 
-### Step 6: Examine search engine agreement
-
-The `InterProphet` tabular output file contains updated probabilities for `PSMs` from all the search engines. Look at it by clicking the `Eye` icon in galaxy.  You should see that there are now numbers in the `interprophet_prob` column. Also note that the number of rows in this dataset is large.  That's because it keeps all the results from all four engines.  This makes it a useful file for input to a `Venn Diagram` tool.
-
-Now select the `Vennt Venn Diagram` tool from the `Vis Tools` menu. Select the `InterProphet` tabular output file as input and change the `Name of column containing FDR values:` to `interprophet_prob`.  Click `Execute`.
-
-The result of the `Vennt` tool should be an html file that can be viewed by clicking the eye icon.  This should produce a nice interactive venn diagram.
+The result of the workflow should be an html file that can be viewed by clicking the eye icon.  This should produce a nice interactive venn diagram.
 
 ![Vennt Screenshot](VenntScreenshot.png)
 
 Play around with this tool to get a feel for the degree of agreement between search engines.  Try varying the `FDR Threshold` parameter and also try clicking on the numbers in the sections of the `Venn Diagram` to see the relevant subsets of proteins.
 
 >Click the centre of the Venn Diagram to view a list of proteins identified by all engines. Are there many decoys in this list?
+
 >Click various edges of the Venn Diagram to view proteins uniquely identified by one engine. Do these lists contain many decoys?
 
-**Note:** The Vennt tool was designed to view quantitative results and shows a `logFC` value at the bottom.  For this exercise the only relevant item in the bottom table is the protein id.
+**Note1:** The Vennt tool was designed to view quantitative results and shows a `logFC` value at the bottom.  For this exercise the only relevant item in the bottom table is the protein id.
+
+**Note2:** The numbers you see in this tool will be somewhat different from those obtained by filtering all entries. This is because peptides from different charges have been collapsed into a single entry for the Venn diagram.
 
 **Browser Troubles:** With certain browser settings the Vennt tool will not display in Galaxy.  If this happens, try enabling 'unsafe javascript' in your browser. Alternatively, try changing your web browser, and finally, if that fails downloading the `Vennt` output to your desktop.  Unzip it and open it using your browser directly.
+
+
+
+### Step 6: Use InterProphet to combine search engine results
+
+While it's somewhat interesting to note the differences in numbers of peptides identified by each engine, this diversity isn't very useful in downstream analyses, or when reporting results for a publication. `InterProphet` provides a way to integrate these analyses into a single result by updating peptide identification probabilities based on multiple lines of evidence.  This evidence can include alternative search engines, or could also include replicate runs on the same sample.
+
+1. Select the `Interprophet` tool from the 	`Trans Proteomic Pipeline` menu in Galaxy
+2. As inputs, select all four of the `pepXML` files produced by running `Peptide Prophet` on the various search engines.
+3. Change the `Probability Threshold` to 0.0 and `Threads` to `4`. Click `Execute` to run the tool.
+
+The `InterProphet` tabular output file contains updated probabilities for `PSMs` from all the search engines. Look at it by clicking the `Eye` icon in galaxy.  You should see that there are now numbers in the `interprophet_prob` column. 
 
 ### Step 7: Run ProteinProphet
 
@@ -106,6 +116,7 @@ The native output from `InterProphet` is a `pepXML` file containing probabilitie
 ###### Exercise 3
 
 > How many Proteins are identified with protein prophet probabilities of greater than 0.99?
+
 > How does this compare with the results of individual search engines?
 
 
