@@ -88,6 +88,28 @@ To visualise your results using the Peptide Shaker desktop app;
 
 ![Screenshot overview](PeptideShakerOverview.png)
 
+### Step 7: Examine Results using the PeptideShaker GUI
+
+The `PeptideShaker` graphical interface provides comprehensive detail on the results of a tandem MS database search.  The app has good quality built-in help which can be accessed by clicking `?` icons wherever they appear.  Use the following exercises to help you get a feel for the information available.
+
+###### Exercise 1
+
+Examine the peptides supporting the identification of the `TDP43` protein using the `Overview` pane. Compare and contrast the peptide spectrum matches supporting a few peptides.  In particular, look at peptides with a very high confidence value and those with a low confidence value.
+
+> In general terms what are the features of high scoring PSM's versus low scoring PSM's?
+
+###### Exercise 2
+
+Examine the overall sequence coverage for `TDP43` and compare it to the coverage obtained in publicly available experiments on [the GPMDB database](http://gpmdb.thegpm.org/~/dblist_label/label=ENSP00000240185&proex=-1)
+
+> Is the coverage better or worse than typical? Are there regions of the sequence where we are unlikely to ever obtain good PSM's
+
+###### Exercise 3
+
+Switch from the `Overview` pane to to the `Spectrum ID's` pane. 
+
+> Judging by the number of PSM's identified is there much benefit to using `PeptideShaker` versus individual search engines?
+
 
 
 
